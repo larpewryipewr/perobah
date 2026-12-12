@@ -1,0 +1,17 @@
+{
+  "name": "perobah",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.js && node wallet-test.js"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "5.3.1",
+    "@fontsource/russo-one": "5.3.1",
+    "esbuild": "0.28.2",
+    "photon-realtime": "4.4.0",
+    "three": "0.169.0"
+  }
+}

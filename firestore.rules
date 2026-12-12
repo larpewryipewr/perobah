@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function pbOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function pbProfileOK() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['xp','items'])
+        && d.xp is int && d.xp >= 0 && d.xp <= 100000000
+        && d.items is string && d.items.size() <= 1024
+        && d.items.matches('^\\[([0-9]{1,3}(,[0-9]{1,3})*)?\\]$');
+    }
+    match /perobahWallets/{uid} {
+      allow get: if pbOwner(uid);
+      allow create, update: if pbOwner(uid)
+        && request.resource.data.keys().hasOnly(['coins'])
+        && request.resource.data.coins is int
+        && request.resource.data.coins >= 0
+        && request.resource.data.coins <= 10000000;
+    }
+    match /perobahProfiles/{uid} {
+      allow get: if pbOwner(uid);
+      allow create: if pbOwner(uid) && pbProfileOK();
+      allow update: if pbOwner(uid) && pbProfileOK()
+        && request.resource.data.xp >= resource.data.xp;
+    }
+    match /perobahChat/{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

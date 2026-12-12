@@ -1,0 +1,714 @@
+{
+  "Close": [
+    "Cerrar",
+    "Schließen"
+  ],
+  "Fullscreen unavailable": [
+    "Pantalla completa no disponible",
+    "Vollbild nicht verfügbar"
+  ],
+  "Perobah! 1.2 • New horizons": [
+    "¡Perobah! 1.2 • Nuevos horizontes",
+    "Perobah! 1.2 • Neue Horizonte"
+  ],
+  "News": [
+    "Noticias",
+    "News"
+  ],
+  "New Year": [
+    "Año Nuevo",
+    "Neujahr"
+  ],
+  "SHOP": [
+    "TIENDA",
+    "SHOP"
+  ],
+  "MAP": [
+    "MAPA",
+    "KARTE"
+  ],
+  "PLAY": [
+    "JUGAR",
+    "SPIELEN"
+  ],
+  "GAME MODE": [
+    "MODO DE JUEGO",
+    "SPIELMODUS"
+  ],
+  "Bot match|Online|Sandbox": [
+    "Contra bots|En línea|Creativo",
+    "Gegen Bots|Online|Sandkasten"
+  ],
+  "Rotate to landscape": [
+    "Gira el dispositivo",
+    "Gerät quer halten"
+  ],
+  "Gear": [
+    "Equipo",
+    "Ausrüstung"
+  ],
+  "Help|Audio|Fullscreen|Pause|Coins|Language|Previous|Next": [
+    "Ayuda|Audio|Pantalla completa|Pausa|Monedas|Idioma|Anterior|Siguiente",
+    "Hilfe|Ton|Vollbild|Pause|Münzen|Sprache|Zurück|Weiter"
+  ],
+  "Maps": [
+    "Mapas",
+    "Karten"
+  ],
+  "LV. ": [
+    "NV. ",
+    "LV. "
+  ],
+  "Profile": [
+    "Perfil",
+    "Profil"
+  ],
+  "Account": [
+    "Cuenta",
+    "Konto"
+  ],
+  "Scene": [
+    "Fondo",
+    "Kulisse"
+  ],
+  "Change nickname": [
+    "Cambiar apodo",
+    "Spitzname ändern"
+  ],
+  "Save": [
+    "Guardar",
+    "Speichern"
+  ],
+  "Use letters or digits": [
+    "Usa letras o números",
+    "Buchstaben oder Ziffern eingeben"
+  ],
+  "Menu background": [
+    "Fondo del menú",
+    "Menühintergrund"
+  ],
+  "Sign out": [
+    "Cerrar sesión",
+    "Abmelden"
+  ],
+  "Email": [
+    "Correo",
+    "E-Mail"
+  ],
+  "Password • 6 or more characters": [
+    "Contraseña • mínimo 6 caracteres",
+    "Passwort • mindestens 6 Zeichen"
+  ],
+  "Sign in": [
+    "Entrar",
+    "Anmelden"
+  ],
+  "Register": [
+    "Crear cuenta",
+    "Registrieren"
+  ],
+  "Guest • register to keep your progress": [
+    "Invitado • regístrate para guardar tu progreso",
+    "Gast • Registriere dich für deinen Fortschritt"
+  ],
+  "Connecting…": [
+    "Conectando…",
+    "Verbindung läuft…"
+  ],
+  "Email already registered. Use Sign in.": [
+    "Correo registrado. Pulsa Entrar.",
+    "E-Mail registriert. Wähle Anmelden."
+  ],
+  "Check your email, password and Firebase connection.": [
+    "Comprueba el correo, la contraseña y la conexión.",
+    "Prüfe E-Mail, Passwort und Verbindung."
+  ],
+  "Coins saved to Firebase.": [
+    "Monedas guardadas en Firebase.",
+    "Münzen in Firebase gespeichert."
+  ],
+  "Syncing…": [
+    "Sincronizando…",
+    "Abgleich läuft…"
+  ],
+  "Coins saved on this device. Firebase is unavailable.": [
+    "Monedas en este dispositivo. Firebase no disponible.",
+    "Münzen lokal gespeichert. Firebase nicht erreichbar."
+  ],
+  "My coins": [
+    "Mis monedas",
+    "Meine Münzen"
+  ],
+  "Signed in with email.": [
+    "Sesión con correo.",
+    "Mit E-Mail angemeldet."
+  ],
+  "This anonymous profile has no password. Clearing game data will remove access.": [
+    "Tu perfil anónimo no tiene contraseña. Si borras los datos perderás el acceso.",
+    "Als Gast hast du kein Passwort. Beim Löschen der Daten verlierst du den Zugang."
+  ],
+  "Sync now": [
+    "Sincronizar",
+    "Jetzt abgleichen"
+  ],
+  "Perobah! 1.2": [
+    "¡Perobah! 1.2",
+    "Perobah! 1.2"
+  ],
+  "Three new maps, 10 objects and 3 blasters. Find the secret studio inside Metro!": [
+    "Tres mapas, diez objetos y tres armas. ¡Busca el estudio secreto en Metrópolis!",
+    "Drei Karten, zehn Objekte und drei Blaster. Finde das geheime Studio in Metro!"
+  ],
+  "Perobah! Coming soon to Easycode Lab": [
+    "¡Perobah! Pronto en Easycode Lab",
+    "Perobah! Bald in Easycode Lab"
+  ],
+  "Watch this space for the release date.": [
+    "Anunciaremos la fecha aquí.",
+    "Der Termin erscheint hier."
+  ],
+  "Perobah 1.1 — What’s new": [
+    "Perobah 1.1 • Novedades",
+    "Perobah 1.1 • Neues"
+  ],
+  "Snow village, Moon base and Canyon. Try 19 new items, build with 18 props, collect presents, dress up and play Blue vs Red.": [
+    "Pueblo nevado, Base lunar y Cañón. Consigue regalos y juega en equipo.",
+    "Schneedorf, Mondbasis und Canyon. Sammle Geschenke und spiele im Team."
+  ],
+  "New Year event": [
+    "Evento de Año Nuevo",
+    "Neujahrsfest"
+  ],
+  "New Year hunt": [
+    "Caza de Año Nuevo",
+    "Neujahrsjagd"
+  ],
+  "Collect five presents in a single match at Snow village. Find one in the center and one on each of the four roads. Play solo or online.": [
+    "Reúne cinco regalos en una partida del Pueblo nevado.",
+    "Sammle fünf Geschenke in einer Runde im Schneedorf."
+  ],
+  "Reward • Elf hat and 150 coins": [
+    "Premio • gorro de elfo y 150 monedas",
+    "Preis • Elfenmütze und 150 Münzen"
+  ],
+  "Claimed": [
+    "Recibido",
+    "Abgeholt"
+  ],
+  "Personal best": [
+    "Mejor marca",
+    "Rekord"
+  ],
+  "PLAY SNOW VILLAGE": [
+    "IR AL PUEBLO",
+    "ZUM SCHNEEDORF"
+  ],
+  "Unlimited points for 3 minutes. Reload with X or ↻. Duels to 5. A win earns 25 coins and 50 XP, other results earn 15 XP. Level up every 100 XP.": [
+    "3 minutos sin límite de puntos. X o ↻ para recargar. Duelo a 5. Victoria +25 monedas y 50 XP, otros resultados 15 XP. 100 XP por nivel.",
+    "3 Minuten ohne Punktelimit. X oder ↻ zum Nachladen. Duell bis 5. Sieg bringt 25 Münzen und 50 XP, sonst 15 XP. 100 XP pro Level."
+  ],
+  "Move on the left and look on the right. Yellow fires. Open Gear to pick an item. Use ×3 with Eagle eye.": [
+    "Muévete a la izquierda y mira a la derecha. Amarillo para disparar. Equipo para elegir. ×3 para acercar.",
+    "Links laufen, rechts umsehen. Gelb zum Feuern, Ausrüstung zur Auswahl, ×3 für Zoom."
+  ],
+  "WASD to move, mouse to look, left click to fire, Space to jump. R for gear, wheel to switch. Q for egg, E for smoke. Right click to zoom with Eagle eye. Esc to pause.": [
+    "WASD para moverte, ratón para mirar, clic para disparar, espacio para saltar. R equipo, rueda cambiar, Q huevo, E humo, clic derecho zoom. Esc pausa.",
+    "WASD laufen, Maus umsehen, Linksklick feuern, Leertaste springen. R Ausrüstung, Mausrad wechseln, Q Ei, E Rauch, Rechtsklick Zoom. Esc Pause."
+  ],
+  "Sandbox • tap the toolbar to select, then tap the cubes to place or remove.": [
+    "Creativo • elige un objeto y pulsa los cubos para colocarlo o quitarlo.",
+    "Sandkasten • Objekt wählen und zum Bauen oder Entfernen die Würfel antippen."
+  ],
+  "Sandbox • T for items, F to place or remove, G to rotate, B for bots. Tab shows online players.": [
+    "Creativo • T objetos, F colocar o quitar, G girar, B bots. Tab jugadores.",
+    "Sandkasten • T Objekte, F bauen oder entfernen, G drehen, B Bots. Tab Spieler."
+  ],
+  "How to play": [
+    "Cómo jugar",
+    "Spielhilfe"
+  ],
+  "Hats|Suits|Shoes|Gear|Drones": [
+    "Gorros|Trajes|Calzado|Equipo|Drones",
+    "Hüte|Anzüge|Schuhe|Geräte|Drohnen"
+  ],
+  "Basic • 0": [
+    "Normal • 0",
+    "Standard • 0"
+  ],
+  "Military • 1700": [
+    "Militar • 1700",
+    "Militär • 1700"
+  ],
+  "Shop": [
+    "Tienda",
+    "Shop"
+  ],
+  "Grants a 1-second shield every 16 seconds.": [
+    "Un segundo de escudo cada 16 segundos.",
+    "Alle 16 Sekunden eine Sekunde Schutz."
+  ],
+  "Flies alongside you.": [
+    "Vuela a tu lado.",
+    "Fliegt neben dir."
+  ],
+  "EVENT REWARD": [
+    "PREMIO",
+    "EVENTPREIS"
+  ],
+  "EQUIPPED": [
+    "EQUIPADO",
+    "AKTIV"
+  ],
+  "EQUIP": [
+    "EQUIPAR",
+    "ANLEGEN"
+  ],
+  "BUY FOR ": [
+    "COMPRAR POR ",
+    "KAUFEN FÜR "
+  ],
+  "Not enough coins": [
+    "Faltan monedas",
+    "Zu wenig Münzen"
+  ],
+  "Online play": [
+    "En línea",
+    "Online spielen"
+  ],
+  "Custom server": [
+    "Servidor propio",
+    "Eigener Server"
+  ],
+  "Name": [
+    "Nombre",
+    "Name"
+  ],
+  "Room code": [
+    "Código de sala",
+    "Raumcode"
+  ],
+  "Create": [
+    "Crear",
+    "Erstellen"
+  ],
+  "Server address": [
+    "Dirección del servidor",
+    "Serveradresse"
+  ],
+  "CREATE ROOM": [
+    "CREAR SALA",
+    "RAUM ERSTELLEN"
+  ],
+  "JOIN": [
+    "ENTRAR",
+    "BEITRETEN"
+  ],
+  "Leave the code blank to create a room. Share the region and five-character code with friends.": [
+    "Deja el código vacío para crear una sala. Comparte la región y el código de cinco caracteres.",
+    "Für einen neuen Raum Code leer lassen. Region und fünfstelligen Code teilen."
+  ],
+  "Enter the server address. A blank code creates a room.": [
+    "Escribe la dirección. Sin código se crea una sala.",
+    "Adresse eingeben. Ohne Code wird ein Raum erstellt."
+  ],
+  "Share with friends — ": [
+    "Comparte con amigos — ",
+    "Mit Freunden teilen — "
+  ],
+  "Run LAN for friends or enter their server.": [
+    "Inicia LAN o usa su servidor.",
+    "LAN starten oder Server eingeben."
+  ],
+  "Enter five Latin letters or digits": [
+    "Escribe cinco letras latinas o números",
+    "Fünf Buchstaben oder Ziffern eingeben"
+  ],
+  "Check server address": [
+    "Comprueba el servidor",
+    "Serveradresse prüfen"
+  ],
+  "CONNECTING…": [
+    "CONECTANDO…",
+    "VERBINDE…"
+  ],
+  "No server response": [
+    "Sin respuesta",
+    "Server antwortet nicht"
+  ],
+  "Disconnected. Check the room code and server.": [
+    "Desconexión. Comprueba el código y el servidor.",
+    "Getrennt. Code und Server prüfen."
+  ],
+  "Removed by the room host": [
+    "Te han expulsado",
+    "Vom Gastgeber entfernt"
+  ],
+  "Room closed or full": [
+    "Sala cerrada o llena",
+    "Raum voll oder geschlossen"
+  ],
+  "Player joined": [
+    "Jugador conectado",
+    "Spieler beigetreten"
+  ],
+  "Game over": [
+    "Fin de partida",
+    "Spiel vorbei"
+  ],
+  "Network error": [
+    "Error de conexión",
+    "Netzwerkfehler"
+  ],
+  "Roles": [
+    "Roles",
+    "Rollen"
+  ],
+  "TV": [
+    "TV",
+    "TV"
+  ],
+  "Chat": [
+    "Chat",
+    "Chat"
+  ],
+  "Your team • ": [
+    "Tu equipo • ",
+    "Dein Team • "
+  ],
+  "Blue": [
+    "Azul",
+    "Blau"
+  ],
+  "Red": [
+    "Rojo",
+    "Rot"
+  ],
+  "Cubes to build. Toolbar for items.": [
+    "Cubos para construir. Barra para elegir.",
+    "Würfel zum Bauen. Leiste für Objekte."
+  ],
+  "T items   F build   G turn   B bots": [
+    "T objetos   F construir   G girar   B bots",
+    "T Objekte   F bauen   G drehen   B Bots"
+  ],
+  "Room ": [
+    "Sala ",
+    "Raum "
+  ],
+  "Paused": [
+    "Pausa",
+    "Pause"
+  ],
+  "The online match continues.": [
+    "La partida en línea continúa.",
+    "Das Onlinespiel läuft weiter."
+  ],
+  "Players": [
+    "Jugadores",
+    "Spieler"
+  ],
+  "RESUME": [
+    "SEGUIR",
+    "WEITER"
+  ],
+  "MAIN MENU": [
+    "MENÚ",
+    "HAUPTMENÜ"
+  ],
+  "Victory!": [
+    "¡Victoria!",
+    "Sieg!"
+  ],
+  "Round over": [
+    "Fin de ronda",
+    "Runde vorbei"
+  ],
+  "Coins earned": [
+    "Monedas ganadas",
+    "Verdiente Münzen"
+  ],
+  "PLAY AGAIN": [
+    "OTRA RONDA",
+    "NEUE RUNDE"
+  ],
+  " (you)": [
+    " (tú)",
+    " (du)"
+  ],
+  " · bot": [
+    " · bot",
+    " · Bot"
+  ],
+  "Resume": [
+    "Seguir",
+    "Weiter"
+  ],
+  "Lv. ": [
+    "Nv. ",
+    "Lv. "
+  ],
+  " • you": [
+    " • tú",
+    " • du"
+  ],
+  " • bot": [
+    " • bot",
+    " • Bot"
+  ],
+  "Kick": [
+    "Expulsar",
+    "Entfernen"
+  ],
+  "Cannot play video. Try MP4 or WebM.": [
+    "Prueba un vídeo MP4 o WebM.",
+    "Versuche MP4 oder WebM."
+  ],
+  "Television": [
+    "Televisor",
+    "Fernseher"
+  ],
+  "Power off": [
+    "Apagar",
+    "Ausschalten"
+  ],
+  "Power on": [
+    "Encender",
+    "Einschalten"
+  ],
+  "Larger view": [
+    "Ampliar",
+    "Vergrößern"
+  ],
+  "Choose video": [
+    "Elegir vídeo",
+    "Video auswählen"
+  ],
+  "Remove video": [
+    "Quitar vídeo",
+    "Video entfernen"
+  ],
+  "Power is shared. Your clip loops silently on this device only.": [
+    "Todos ven el encendido. El vídeo se repite sin sonido solo en tu dispositivo.",
+    "Alle sehen den Schaltzustand. Dein Video läuft nur lokal und ohne Ton."
+  ],
+  "Roleplay": [
+    "Juego de rol",
+    "Rollenspiel"
+  ],
+  "Pick a role. Build and chat in the city.": [
+    "Elige un rol. Construye y conversa.",
+    "Wähle eine Rolle. Baue und unterhalte dich."
+  ],
+  "Say to nearby players": [
+    "Hablar con jugadores cercanos",
+    "Spieler in der Nähe ansprechen"
+  ],
+  "NW|North|NE|West|Center|East|SW|South|SE": [
+    "NO|Norte|NE|Oeste|Centro|Este|SO|Sur|SE",
+    "NW|Nord|NO|West|Mitte|Ost|SW|Süd|SO"
+  ],
+  "Metro": [
+    "Metrópolis",
+    "Metro"
+  ],
+  "Select a district to travel.": [
+    "Elige un barrio.",
+    "Wähle ein Viertel."
+  ],
+  "Regular speed": [
+    "Velocidad normal",
+    "Normaltempo"
+  ],
+  "Speed ×4": [
+    "Velocidad ×4",
+    "Tempo ×4"
+  ],
+  " coins in the shop": [
+    " monedas en la tienda",
+    " Münzen im Shop"
+  ],
+  "Objects": [
+    "Objetos",
+    "Objekte"
+  ],
+  " coins": [
+    " monedas",
+    " Münzen"
+  ],
+  "Rotate • G / ↻    Place or remove • F / cubes": [
+    "Girar G / ↻ • Colocar o quitar F / cubos",
+    "Drehen G / ↻ • Bauen oder entfernen F / Würfel"
+  ],
+  "Hold fire to spin or charge. Zoom with right click or ×3.": [
+    "Mantén pulsado para cargar. Zoom con clic derecho o ×3.",
+    "Zum Aufladen gedrückt halten. Zoom mit Rechtsklick oder ×3."
+  ],
+  "Bots on": [
+    "Bots activados",
+    "Bots an"
+  ],
+  "Bots off": [
+    "Bots desactivados",
+    "Bots aus"
+  ],
+  "Gifts ": [
+    "Regalos ",
+    "Geschenke "
+  ],
+  "Elf hat and 150 coins!": [
+    "¡Gorro de elfo y 150 monedas!",
+    "Elfenmütze und 150 Münzen!"
+  ],
+  "Orders ": [
+    "Pedidos ",
+    "Aufträge "
+  ],
+  "R • Courier job": [
+    "R • Repartidor",
+    "R • Kurierjob"
+  ],
+  "Map": [
+    "Mapa",
+    "Karte"
+  ],
+  "Respawning in ": [
+    "Reapareces en ",
+    "Neustart in "
+  ],
+  "Waiting for player • ": [
+    "Esperando rival • ",
+    "Warte auf Gegner • "
+  ],
+  "Sandbox": [
+    "Creativo",
+    "Sandkasten"
+  ],
+  "Blue ": [
+    "Azul ",
+    "Blau "
+  ],
+  " Red": [
+    " Rojo",
+    " Rot"
+  ],
+  "Reload": [
+    "Recargar",
+    "Nachladen"
+  ],
+  "Overheat": [
+    "Sobrecalentado",
+    "Überhitzt"
+  ],
+  "Role & phrases": [
+    "Rol y frases",
+    "Rolle und Sätze"
+  ],
+  "Voice": [
+    "Voz",
+    "Sprache"
+  ],
+  "Room chat": [
+    "Chat de sala",
+    "Raumchat"
+  ],
+  "Send": [
+    "Enviar",
+    "Senden"
+  ],
+  "Everyone in the room hears your mic with a two-second delay. Close chat to stop. Keep personal details private.": [
+    "Todos te oyen con unos dos segundos de retraso. Cierra el chat para apagar el micro. Protege tus datos.",
+    "Alle hören dich mit etwa zwei Sekunden Verzögerung. Schließe den Chat zum Abschalten. Keine persönlichen Daten teilen."
+  ],
+  "Stop mic": [
+    "Silenciar micro",
+    "Mikro aus"
+  ],
+  "Start mic": [
+    "Activar micro",
+    "Mikro an"
+  ],
+  "Unmute chat": [
+    "Activar chat",
+    "Chat an"
+  ],
+  "Mute chat": [
+    "Silenciar chat",
+    "Chat stumm"
+  ],
+  "Use HTTPS or localhost and allow microphone": [
+    "Usa HTTPS o localhost y permite el micrófono",
+    "HTTPS oder localhost verwenden und Mikrofon erlauben"
+  ],
+  "Farm|Snow village|Moon base|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Beacon Harbor|Neon Park": [
+    "Granja|Pueblo nevado|Base lunar|Cañón|Metrópolis 1024×1024|Metrópolis 2048×2048|Metrópolis 4096×4096|v1xelHouse|Puerto del Faro|Parque Neón",
+    "Bauernhof|Schneedorf|Mondbasis|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Leuchthafen|Neonpark"
+  ],
+  "Free for all|Blue vs Red|Sandbox|Duel 1v1|RP • City": [
+    "Todos contra todos|Azul contra rojo|Creativo|Duelo 1×1|RP • Ciudad",
+    "Jeder gegen jeden|Blau gegen Rot|Sandkasten|Duell 1×1|RP • Stadt"
+  ],
+  "Blaster|Plasma|Egg launcher|Smoke bomb|Feather pillow|Kitty laser|Banana gun|Vacuum|Chicken AK|Double pop|Eagle eye|Minigun|Freezer|Melon launcher|Grappler|Tesla hen|Squeaky hen|Frying pan|Bounce trap|Fireworks|Railgun|Bubble Trio|Bouncy Ball|Nectar Beam": [
+    "Bláster|Plasma|Lanzahuevos|Humo|Almohada|Láser gatuno|Plátano|Aspiradora|AK gallina|Doble pop|Ojo de águila|Minigun|Congelador|Sandía|Gancho|Gallina Tesla|Pollo de goma|Sartén|Trampolín|Fuegos|Riel|Burbujas|Pelota|Rayo de néctar",
+    "Blaster|Plasma|Eierwerfer|Nebel|Federkissen|Katzenlaser|Banane|Staubsauger|Huhn-AK|Doppelknall|Adlerauge|Minigun|Frost|Melone|Greifer|Tesla-Huhn|Quietschehuhn|Pfanne|Sprungfalle|Feuerwerk|Railgun|Seifenblasen|Flummi|Nektarstrahl"
+  ],
+  "Plank|Wall|TV|Table|Chair|Sofa|Bed|Cabinet|Crate|Barrel|Fence|Lamp|Fir tree|Snowman|Present|Trampoline|Bench|Column|Cactus|Arcade|Aquarium|Piano|Armchair|Fountain|Bookshelf|Mailbox|Donut stand|Cone": [
+    "Tabla|Pared|TV|Mesa|Silla|Sofá|Cama|Armario|Caja|Barril|Valla|Farola|Abeto|Muñeco|Regalo|Trampolín|Banco|Columna|Cactus|Arcade|Acuario|Piano|Sillón|Fuente|Librero|Buzón|Rosquillas|Cono",
+    "Brett|Wand|TV|Tisch|Stuhl|Sofa|Bett|Schrank|Kiste|Fass|Zaun|Laterne|Tanne|Schneemann|Geschenk|Trampolin|Bank|Säule|Kaktus|Spielautomat|Aquarium|Klavier|Sessel|Brunnen|Bücherregal|Briefkasten|Donuts|Kegel"
+  ],
+  "No hat|Cap|Cowboy|Pilot|Crown|Samurai|Santa|Fur hat|Top hat|Cat|Chef|Elf": [
+    "Sin gorro|Gorra|Vaquero|Piloto|Corona|Samurái|Santa|Gorro ruso|Sombrero|Gato|Chef|Duende",
+    "Ohne Hut|Kappe|Cowboy|Pilot|Krone|Samurai|Nikolaus|Pelzmütze|Zylinder|Katze|Koch|Elf"
+  ],
+  "Classic|Polar|Santa|Astronaut|Bee|Ghost": [
+    "Clásico|Polar|Santa|Astronauta|Abeja|Fantasma",
+    "Klassisch|Polar|Nikolaus|Astronaut|Biene|Geist"
+  ],
+  "Bare feet|Sneakers|Felt boots|Boots|Skates|Dragon feet": [
+    "Sin zapatos|Zapatillas|Botas|Botines|Patines|Dragón",
+    "Barfuß|Sneaker|Filzstiefel|Stiefel|Schlittschuhe|Drachenfüße"
+  ],
+  "Resident|Builder|Courier|Doctor|Mayor|Reporter": [
+    "Vecino|Constructor|Repartidor|Médico|Alcalde|Reportero",
+    "Bewohner|Bauarbeiter|Kurier|Arzt|Bürgermeister|Reporter"
+  ],
+  "Hi!|Follow me!|Under construction!|Delivery!|Need help?|Town meeting!|Breaking news!|Thanks!": [
+    "¡Hola!|¡Sígueme!|¡En obras!|¡Entrega!|¿Ayuda?|¡Reunión!|¡Noticias!|¡Gracias!",
+    "Hallo!|Folge mir!|Baustelle!|Lieferung!|Hilfe nötig?|Versammlung!|Neuigkeiten!|Danke!"
+  ],
+  "Progress is local. Firebase is disabled in this build.": [
+    "Progreso local. Firebase está desactivado en esta versión.",
+    "Der Fortschritt wird lokal gespeichert. Firebase ist in dieser Version deaktiviert."
+  ],
+  "Purchases and level": [
+    "Compras y nivel",
+    "Käufe und Level"
+  ],
+  "local": [
+    "en este dispositivo",
+    "auf diesem Gerät"
+  ],
+  "Placed": [
+    "Colocado",
+    "Platziert"
+  ],
+  "Removed": [
+    "Retirado",
+    "Entfernt"
+  ],
+  "Outside arena": [
+    "Fuera de la arena",
+    "Außerhalb der Arena"
+  ],
+  "Object limit": [
+    "Límite de objetos",
+    "Objektlimit"
+  ],
+  "Occupied": [
+    "Espacio ocupado",
+    "Belegt"
+  ],
+  "Unavailable": [
+    "No disponible",
+    "Nicht verfügbar"
+  ]
+}
