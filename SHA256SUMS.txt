@@ -1,0 +1,5 @@
+896e2977c4f708a85cd42998c9b267781c2128e53e57bfbf745e97fa773600ec  Perobah-1.2-public-Android.apk
+9ec0daa50f48787cdfe915b99fad83f895e027b14fa11d992c2350677e3b763d  Perobah-1.2-public-Fedora.tar.gz
+68d4236e713b9d6c4fdaf759907653315ba03a6cccc0e88812b0e7d2f44a8d63  Perobah-1.2-public-Windows.zip
+847c42441848c059ac4989a110308fa1788b8e6609c1ba805f28e09960af1e67  Perobah-1.2-public-iOS-unsigned.ipa
+d82ec542f0973cd83b9e87a8ade883c31a62ea3eef284d75e81e844f440ebf9a  Perobah-1.2-public.html
