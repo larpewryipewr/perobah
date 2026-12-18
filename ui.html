@@ -229,6 +229,17 @@ b,.gold{color:var(--yellow);font-weight:400}
 #atlas span{font-size:.73em}
 #dialog .tiles button,#atlas button,#atlas img,#dialog .tiles img{touch-action:pan-y}
 @media(max-aspect-ratio:3/2){#atlas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#roomChat{position:absolute;top:15%;left:2.6%;width:clamp(235px,31vw,430px);font-size:clamp(11px,1.08vw,17px);z-index:4}
+#log{max-height:14vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;color:white;background:#0b2148ac;padding:.3em .6em;border-radius:.6em;touch-action:pan-y;pointer-events:auto}
+#log:empty{display:none}
+#send{display:flex;gap:.28em;margin-top:.32em;pointer-events:auto;opacity:.85}
+#send:focus-within{opacity:1}
+#send>*{padding:.37em .54em;font-size:1em;min-width:0;height:2.55em;white-space:nowrap}
+#line{flex:1;background:#102646d9;color:white;text-align:left;user-select:text;touch-action:manipulation}
+#line::placeholder{color:#def6ff}
+#mic{touch-action:none}
+#mic.live{background:#a62248;color:white}
+@media(pointer:coarse){#roomChat{top:16%;width:max(239px,32vw)}#send>*{height:2.75em}}
 </style></head>
 <body>
 <canvas id="world"></canvas>
@@ -251,7 +262,7 @@ b,.gold{color:var(--yellow);font-weight:400}
 </div><div id="maps"><button id="prevMap" class="square navy">❮</button><button id="mapname"></button><button id="nextMap" class="square navy">❯</button></div></div><button id="play" class="primary" data-icon="play">ИГРАТЬ</button></div>
 <div id="bottomBar"><button id="wear" class="blue"></button><button id="event" class="navy"></button></div>
 </main>
-<div id="hud" hidden><button class="navy" id="refill" hidden></button><button id="chat" class="navy" style="position:absolute;right:3%;top:13%;font-size:.76em;z-index:4">Чат</button><button class="blue" id="tv" hidden></button><button class="navy" id="travel" hidden></button>
+<div id="hud" hidden><button class="navy" id="refill" hidden></button><section id="roomChat" hidden><div id="log" role="log" aria-live="polite"></div><form id="send"><input id="line" maxlength="140" autocomplete="off" enterkeyhint="send"><button class="blue" type="submit">➤</button><button type="button" class="navy" id="mic"></button><button type="button" class="navy" id="muteAll"></button></form></section><button class="blue" id="tv" hidden></button><button class="navy" id="travel" hidden></button>
 <div id="viewfinder" hidden></div><button id="people" class="navy" hidden></button><button id="pack" class="navy"></button><button id="scope" class="blue" hidden>×3</button><div id="giftCount"></div><div id="toolbar" hidden><button id="leftItem" class="square navy">❮</button><button id="object" class="blue"></button><button id="rightItem" class="square navy">❯</button><button id="turn" class="square navy">↻</button></div><div id="hurt"></div><div id="tags"></div>
 <div id="stats"><div class="hudbox"><span style="color:#ff4668">♥</span><span id="health">100</span><div id="hp"><div></div></div></div></div><div id="score" class="hudbox"></div>
 <button id="pause" aria-label="Пауза" class="navy square" data-icon="pause"></button>

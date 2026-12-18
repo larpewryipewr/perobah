@@ -3,7 +3,7 @@ import plistlib
 import sys
 dest=Path(sys.argv[1])
 settings=dict(CFBundleExecutable='Perobah', CFBundleName='Perobah', CFBundleDisplayName='ПероБах!',CFBundleIdentifier='games.perobah.yard',
-CFBundleVersion='7',CFBundleShortVersionString='1.3',CFBundlePackageType='APPL',CFBundleInfoDictionaryVersion='6.0',
+CFBundleVersion='8',CFBundleShortVersionString='1.3',CFBundlePackageType='APPL',CFBundleInfoDictionaryVersion='6.0',
 CFBundleDevelopmentRegion='ru',CFBundleSupportedPlatforms=['iPhoneOS'],MinimumOSVersion='16.0',LSRequiresIPhoneOS=True,UIDeviceFamily=[1,2],UIRequiresFullScreen=True,UILaunchScreen={},UIStatusBarHidden=True,UIViewControllerBasedStatusBarAppearance=False,
 UISupportedInterfaceOrientations=['UIInterfaceOrientationLandscapeRight','UIInterfaceOrientationLandscapeLeft'],
 NSMicrophoneUsageDescription='Голосовой чат комнаты, только при включённом микрофоне.',

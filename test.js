@@ -312,3 +312,33 @@ for (let k = 24; k < 36; k++) {
   assert(Number.isFinite(q.hp) && q.hp < 100, 'missing effect ' + k)
 }
 console.log('PASS 1.3 shop, 15 spawns per new map, five secrets, 12 blasters')
+
+import { legalControl } from './guard.js'
+const client = { gear: [0, 2] },
+  arena = { sandbox: false, rp: false },
+  box = { sandbox: true, rp: true }
+for (const command of [
+  { hp: 100 },
+  { x: Infinity },
+  { x: 999 },
+  { score: 1 },
+  { xp: 1 },
+  { gun: 7 },
+  { coins: 15 },
+  { fire: 'yes' },
+  { jump: [] },
+  { stop: 0 },
+  { say: 7 },
+  { place: 0, turn: 2 },
+  { vy: 50 },
+  [],
+  null,
+  JSON.parse('{"__proto__":{}}'),
+]) {
+  assert.equal(legalControl(command, client, arena, 52), false)
+}
+for (const command of [{ place: 52, turn: 1 }, { turn: -1, place: 2 }, { tv: 1 }, { role: 6 }, { stop: 9 }])
+  assert(!legalControl(command, client, box, 52))
+assert(legalControl({ gun: 2, x: -1, z: 0.25, a: -12, pitch: 0.4, fire: true }, client, arena, 52))
+assert(legalControl({ place: 51, turn: 3, role: 2, tv: 2, power: false }, client, box, 52))
+console.log('PASS command bounds, forged state, restricted actions and inventory')

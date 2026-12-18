@@ -15,11 +15,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci && npm test && npm run build
-        env:
-          PB_FIREBASE_KEY: ${{ vars.PB_FIREBASE_KEY }}
-          PB_FIREBASE_PROJECT: ${{ vars.PB_FIREBASE_PROJECT }}
-          PB_FIREBASE_APP: ${{ vars.PB_FIREBASE_APP }}
-          PB_PHOTON_ID: ${{ vars.PB_PHOTON_ID }}
+      - name: Package the published web client
+        run: cp play.html assets/index.html
       - run: bash ios/build.sh
       - uses: actions/upload-artifact@v4
         with:

@@ -1,3 +1,4 @@
+import { legalControl } from './guard.js'
 import { hiddenEggs } from './places.js'
 import { acceptChat } from './chat.js'
 import cards from './cards.json'
@@ -1151,6 +1152,8 @@ function connect() {
       } else if (isHost && t === 'leave' && state) {
         state.players = state.players.filter((p) => p.id !== id)
         delete controls[id]
+        checks.delete(id)
+        chatTimes.delete(id)
         if (!state.sandbox || state.hasBots) bots(state)
         if (modal === 'roster') roster()
       } else if (isHost && t === 'key' && d && typeof d === 'object' && state) {
@@ -1290,8 +1293,7 @@ function launch(remote) {
   if (state.map === 4) renderer.setPixelRatio(Math.min(1, renderer.getPixelRatio()))
 
   $('people').hidden = mode !== 1
-  $('chat').hidden = mode !== 1
-  $('chat').textContent = L('Чат', 'Chat') + (mobile ? '' : ' [C]')
+  initChat()
   $('toast').hidden = true
   toolbar()
   if (state.teams)
@@ -1415,6 +1417,7 @@ let keys = {},
   actions = {},
   mouseDown = false
 function resetKeys() {
+  stopMic()
   my = {}
   keys = {}
   stick = { x: 0, z: 0 }
@@ -1713,8 +1716,9 @@ function sandbox(k) {
   if (!state?.sandbox || paused) return
   let p = state.players.find((p) => p.id === local)
   if (k === 'build' && p.hp) {
-    if (isHost) applyBuild({ ...p, a: yaw }, buildItem, turn)
-    else {
+    if (isHost) {
+      if (validInput(local, { place: buildItem, turn }, p)) applyBuild({ ...p, a: yaw }, buildItem, turn)
+    } else {
       my.place = buildItem
       my.turn = turn
     }
@@ -1732,6 +1736,14 @@ function look(x, y) {
   pitch = clamp(pitch + (zoom && gun === 10 ? y * 0.33 : y), -0.49, 0.92)
 }
 window.addEventListener('keydown', (e) => {
+  if (e.target === $('line')) {
+    if (e.code === 'Escape') {
+      e.preventDefault()
+      closeLine()
+      grab()
+    }
+    return
+  }
   if (e.code === 'Escape') {
     if (modal && $('close')) $('close').click()
     else if (!modal) pause()
@@ -1742,7 +1754,16 @@ window.addEventListener('keydown', (e) => {
   if (!e.repeat) {
     if (e.code === 'KeyY' && state.sandbox) return tvMenu()
     if (e.code === 'KeyM' && !$('travel').hidden) return $('travel').click()
-    if (e.code === 'KeyC' && mode === 1) return $('chat').click()
+    if (mode === 1 && (e.code === 'Slash' || e.key === '/' || e.code === 'KeyC')) {
+      e.preventDefault()
+      if (chatReady()) $('line').focus()
+      return
+    }
+    if (mode === 1 && e.code === 'KeyV') {
+      e.preventDefault()
+      startMic()
+      return
+    }
     if (e.code === 'KeyR') {
       inventory()
       return
@@ -1766,7 +1787,8 @@ window.addEventListener('keydown', (e) => {
     let k = ['', 'Digit2', 'KeyQ', 'KeyE'].indexOf(e.code)
     if (!canUse(k)) return needShop(k)
   }
-  if (!state.rp && (e.code === 'Digit1' || e.code === 'Digit2')) gun = e.code === 'Digit1' ? 0 : 1
+  if (!state.rp && (e.code === 'Digit1' || e.code === 'Digit2'))
+    gun = e.code === 'Digit1' || !canUse(1) ? 0 : 1
   if (e.code === 'KeyQ') my.egg = true
   if (e.code === 'KeyE') my.smoke = true
   if (e.code === 'Space') {
@@ -1780,11 +1802,12 @@ window.addEventListener('blur', () => {
   if (mode !== 1 && state) pause()
 })
 document.addEventListener('pointerlockchange', () => {
-  if (!document.pointerLockElement && state && !paused && !mobile) pause()
+  if (document.activeElement !== $('line') && !document.pointerLockElement && state && !paused && !mobile)
+    pause()
 })
 window.addEventListener('contextmenu', (e) => e.preventDefault())
 window.addEventListener('pointerdown', (e) => {
-  if (!state || paused || e.target.closest('button')) return
+  if (!state || paused || e.target.closest('button,#roomChat')) return
   if (e.pointerType === 'mouse') {
     if (e.button === 2 && gun === 10) zoom = !zoom
     if (e.button === 0) {
@@ -1838,7 +1861,7 @@ for (let event of ['pointerup', 'pointercancel'])
     delete actions[e.pointerId]
   })
 function input() {
-  if (paused) return { a: yaw, pitch, gun }
+  if (paused || document.activeElement === $('line')) return { a: yaw, pitch, gun }
   return {
     ...my,
     fast: fast || !!keys.ShiftLeft,
@@ -2195,6 +2218,9 @@ function playFrame(dt) {
   nettime -= dt
   if (isHost) {
     controls[local] = input()
+    if (mode === 1)
+      for (const [id, v] of checks)
+        if (id !== local && performance.now() - v.last > 700) delete controls[id]
     my = {}
     for (let t = dt; t > 0; t -= 1 / 75) tick(state, controls, Math.min(1 / 75, t))
     if (mode === 1 && (nettime <= 0 || state.over)) {
@@ -2363,100 +2389,116 @@ function receive(id, d) {
   if (id === local) wire({ t: 'chat', d })
   historyLines.push(line)
   historyLines = historyLines.slice(-25)
-  if ($('log')) {
+  {
     $('log').textContent = historyLines.join('\n')
     $('log').scrollTop = 99999
-  } else if (id !== local) toast(line)
+  }
 }
 function speak(d) {
   if (!muted && state && socket) {
     receive(local, d)
   }
 }
+let micToken = 0,
+  voiceSession = 0
+function chatReady() {
+  return state && mode === 1 && socket && !paused && !finished && !muted && !document.hidden
+}
+function micLabel(active = false) {
+  $('mic').classList.toggle('live', active)
+  $('mic').textContent = active
+    ? '● ' + L('Говоришь', 'Talking')
+    : mobile
+      ? L('Голос', 'Voice')
+      : 'V · ' + L('Голос', 'Voice')
+  $('mic').disabled = muted
+  $('muteAll').textContent = muted ? '🔇' : '🔊'
+  $('muteAll').title = muted ? L('Включить чат', 'Unmute chat') : L('Заглушить чат', 'Mute chat')
+  $('line').disabled = muted
+}
+function initChat() {
+  $('roomChat').hidden = mode !== 1
+  $('line').placeholder = (mobile ? '' : '/ · ') + L('Чат комнаты', 'Room chat')
+  $('line').setAttribute('aria-label', L('Чат комнаты', 'Room chat'))
+  $('log').textContent = ''
+  micLabel()
+}
+function closeLine() {
+  $('line').value = ''
+  $('line').blur()
+}
+$('line').onfocus = () => {
+  resetKeys()
+  document.exitPointerLock?.()
+}
+$('send').onsubmit = (e) => {
+  e.preventDefault()
+  if (chatReady() && $('line').value.trim()) speak($('line').value.trim())
+  closeLine()
+  if (!mobile) grab()
+}
 function stopMic() {
+  micToken++
   if (recording) {
-    if (recording.state === 'recording') recording.stop()
-    recording.stream.getTracks().forEach((t) => t.stop())
+    const r = recording
     recording = null
+    if (r.state === 'recording') r.stop()
+    r.stream.getTracks().forEach((t) => t.stop())
   }
+  micLabel()
 }
 function quiet() {
+  voiceSession++
   stopMic()
+  closeLine()
   for (let a of voices) a.pause()
   voices.clear()
 }
-$('chat').onclick = () => {
-  sheet()
-  popup(
-    'talk',
-    L('Чат комнаты', 'Room chat'),
-    '<div id="log" style="height:25vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84em"></div><form id="send" class="row"><input id="line" maxlength="140" autocomplete="off"><button class="blue">' +
-      L('Отправить', 'Send') +
-      '</button></form><div class="row"><button id="mic" class="navy"></button><button id="muteAll" class="navy"></button></div><p>' +
-      L(
-        'Микрофон слышат все в комнате. Задержка около двух секунд. Закрой чат, чтобы выключить микрофон. Не сообщай личные данные.',
-        'Everyone in the room hears your mic with a two-second delay. Close chat to stop. Keep personal details private.',
-      ) +
-      '</p>',
-    () => {
-      stopMic()
-      resume()
-    },
-  )
-  const view = $('log')
-  view.textContent = historyLines.join('\n')
-  view.scrollTop = 99999
-  $('send').onsubmit = (e) => {
-    e.preventDefault()
-    if ($('line').value.trim()) speak($('line').value.trim())
-    $('line').value = ''
-  }
-  function labels() {
-    $('mic').textContent = recording ? L('■ Выкл. микрофон', 'Stop mic') : L('Вкл. микрофон', 'Start mic')
-    $('mic').disabled = muted
-    $('muteAll').textContent = muted ? L('Включить чат', 'Unmute chat') : L('Заглушить чат', 'Mute chat')
-  }
-  labels()
-  $('muteAll').onclick = () => {
-    muted = !muted
-    quiet()
-    labels()
-  }
-  $('mic').onclick = async () => {
-    if (recording) {
-      stopMic()
-      labels()
-      return
-    }
-    let stream
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      if (recording || muted || view !== $('log')) return stream.getTracks().forEach((t) => t.stop())
-      const mimeType = ['audio/webm;codecs=opus', 'audio/mp4'].find((t) => MediaRecorder.isTypeSupported(t))
-      if (!mimeType) throw Error('audio')
+$('muteAll').onclick = () => {
+  muted = !muted
+  quiet()
+  $('log').hidden = muted
+}
+async function startMic() {
+  if (!chatReady() || recording || document.activeElement === $('line')) return
+  let stream
+  const token = ++micToken,
+    session = voiceSession
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+    if (token !== micToken || !chatReady()) return stream.getTracks().forEach((t) => t.stop())
+    const mimeType = ['audio/webm;codecs=opus', 'audio/mp4'].find((t) => MediaRecorder.isTypeSupported(t))
+    if (!mimeType) throw Error('audio')
+    function part() {
       const r = new MediaRecorder(stream, { mimeType, audioBitsPerSecond: 24000 })
       recording = r
       r.ondataavailable = (e) => {
+        if (!e.data.size || e.data.size > 22000) return
         let f = new FileReader()
         f.onload = () => {
-          if (recording === r && f.result.length < 29500) speak(f.result)
+          if (session === voiceSession && f.result.length < 29500) speak(f.result)
         }
         f.readAsDataURL(e.data.slice(0, e.data.size, mimeType))
       }
-      function cycle() {
-        if (recording !== r) return
-        r.start()
-        setTimeout(() => {
-          if (recording === r) {
-            r.stop()
-            cycle()
-          }
-        }, 1800)
+      r.onerror = () => {
+        if (recording === r) stopMic()
       }
-      cycle()
-      labels()
-    } catch {
-      stream?.getTracks().forEach((t) => t.stop())
+      r.onstop = () => {
+        if (recording === r && token === micToken) {
+          if (chatReady()) part()
+          else stopMic()
+        }
+      }
+      r.start()
+      setTimeout(() => {
+        if (recording === r && r.state === 'recording') r.stop()
+      }, 1500)
+    }
+    part()
+    micLabel(true)
+  } catch {
+    stream?.getTracks().forEach((t) => t.stop())
+    if (token === micToken) {
       stopMic()
       toast(
         L('Нужны HTTPS или localhost и доступ к микрофону', 'Use HTTPS or localhost and allow microphone'),
@@ -2464,8 +2506,18 @@ $('chat').onclick = () => {
     }
   }
 }
+$('mic').onpointerdown = (e) => {
+  e.preventDefault()
+  $('mic').setPointerCapture(e.pointerId)
+  startMic()
+}
+$('mic').onlostpointercapture = $('mic').onpointercancel = $('mic').onpointerup = stopMic
+window.addEventListener('keyup', (e) => {
+  if (e.code === 'KeyV') stopMic()
+})
+window.addEventListener('pagehide', quiet)
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) stopMic()
+  if (document.hidden) quiet()
 })
 function validInput(id, d, p) {
   let now = performance.now(),
@@ -2475,15 +2527,13 @@ function validInput(id, d, p) {
     v.n = 0
     v.since = now
   }
-  if (
-    ++v.n > 65 ||
-    ['x', 'z', 'pitch', 'a'].some((k) => k in d && !Number.isFinite(d[k])) ||
-    ['hp', 'score', 'coins', 'vx', 'vy', 'xp'].some((k) => k in d) ||
-    ('gun' in d && !p.gear.includes(d.gun))
-  ) {
+  if (++v.n > 65 || !legalControl(d, p, state, stuff().length)) {
+    delete controls[id]
     if (++v.bad === 10) wire({ t: 'kick', code: id })
     return false
   }
+  if (v.bad >= 10) return false
+  v.last = now
   if (d.place != null) {
     if (now - v.build < 180) return false
     v.build = now
