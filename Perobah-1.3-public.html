@@ -240,6 +240,12 @@ b,.gold{color:var(--yellow);font-weight:400}
 #mic{touch-action:none}
 #mic.live{background:#a62248;color:white}
 @media(pointer:coarse){#roomChat{top:16%;width:max(239px,32vw)}#send>*{height:2.75em}}
+#radioPanel{position:absolute;left:2.6%;top:14%;display:flex;flex-direction:column;align-items:flex-start;gap:.22em;z-index:4}
+#radioPanel #roomChat,#radioPanel #giftCount,#radioPanel #pack,#radioPanel #travel{position:static}
+#giftCount:empty{display:none}
+#roomTools{display:flex;gap:.3em;align-items:center}
+#roomTools button{font-size:.64em}
+@media(pointer:coarse){#log{max-height:10vh}#roomTools button{font-size:.66em}}
 </style></head>
 <body>
 <canvas id="world"></canvas>
@@ -262,8 +268,8 @@ b,.gold{color:var(--yellow);font-weight:400}
 </div><div id="maps"><button id="prevMap" class="square navy">❮</button><button id="mapname"></button><button id="nextMap" class="square navy">❯</button></div></div><button id="play" class="primary" data-icon="play">ИГРАТЬ</button></div>
 <div id="bottomBar"><button id="wear" class="blue"></button><button id="event" class="navy"></button></div>
 </main>
-<div id="hud" hidden><button class="navy" id="refill" hidden></button><section id="roomChat" hidden><div id="log" role="log" aria-live="polite"></div><form id="send"><input id="line" maxlength="140" autocomplete="off" enterkeyhint="send"><button class="blue" type="submit">➤</button><button type="button" class="navy" id="mic"></button><button type="button" class="navy" id="muteAll"></button></form></section><button class="blue" id="tv" hidden></button><button class="navy" id="travel" hidden></button>
-<div id="viewfinder" hidden></div><button id="people" class="navy" hidden></button><button id="pack" class="navy"></button><button id="scope" class="blue" hidden>×3</button><div id="giftCount"></div><div id="toolbar" hidden><button id="leftItem" class="square navy">❮</button><button id="object" class="blue"></button><button id="rightItem" class="square navy">❯</button><button id="turn" class="square navy">↻</button></div><div id="hurt"></div><div id="tags"></div>
+<div id="hud" hidden><div id="radioPanel"><div id="giftCount"></div><section id="roomChat" hidden><div id="log" role="log" aria-live="polite"></div><form id="send"><input id="line" maxlength="140" autocomplete="off" enterkeyhint="send"><button class="blue" type="submit">➤</button><button type="button" class="navy" id="mic"></button><button type="button" class="navy" id="muteAll"></button></form></section><div id="roomTools"><button id="pack" class="navy"></button><button class="navy" id="travel" hidden></button></div></div><button class="navy" id="refill" hidden></button><button class="blue" id="tv" hidden></button>
+<div id="viewfinder" hidden></div><button id="people" class="navy" hidden></button><button id="scope" class="blue" hidden>×3</button><div id="toolbar" hidden><button id="leftItem" class="square navy">❮</button><button id="object" class="blue"></button><button id="rightItem" class="square navy">❯</button><button id="turn" class="square navy">↻</button></div><div id="hurt"></div><div id="tags"></div>
 <div id="stats"><div class="hudbox"><span style="color:#ff4668">♥</span><span id="health">100</span><div id="hp"><div></div></div></div></div><div id="score" class="hudbox"></div>
 <button id="pause" aria-label="Пауза" class="navy square" data-icon="pause"></button>
 <div id="feed"></div><div id="banner"></div><div id="ret"></div><button id="slot" class="hudbox"></button>
