@@ -2,7 +2,7 @@ import Photon from 'photon-realtime'
 export const appId = typeof __PB_PHOTON_ID__ === 'string' ? __PB_PHOTON_ID__ : ''
 const LB = Photon.LoadBalancing.LoadBalancingClient
 export function photonSocket(region) {
-  let client = new LB(Photon.ConnectionProtocol.Wss, appId, 'perobah-1.3')
+  let client = new LB(Photon.ConnectionProtocol.Wss, appId, 'perobah-1.4')
   let code,
     host,
     master,

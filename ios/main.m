@@ -29,7 +29,7 @@
     NSURL *url=[[action request] URL];
     if([url isFileURL]){handler(WKNavigationActionPolicyAllow);return;}
     NSString *s=[url absoluteString];
-    if([s isEqualToString:@"https://easycode-lab.ru/projects/easycode44712237"] || [s isEqualToString:@"https://t.me/v1xe1"] || [s isEqualToString:@"https://github.com/larpewryipewr/perobah"]){
+    if([s isEqualToString:@"https://larpewryipewr.github.io/easylaunch/#qitin"] || [s isEqualToString:@"https://easycode-lab.ru/projects/easycode44712237"] || [s isEqualToString:@"https://t.me/v1xe1"] || [s isEqualToString:@"https://github.com/larpewryipewr/perobah"]){
         [[UIApplication sharedApplication] openURL:url options:[NSDictionary dictionary] completionHandler:0];
     }
     handler(WKNavigationActionPolicyCancel);

@@ -1,3 +1,5 @@
+import { packs, readPack } from './mods.js'
+import { nearItem } from './furniture.js'
 import { legalControl } from './guard.js'
 import { hiddenEggs } from './places.js'
 import { acceptChat } from './chat.js'
@@ -215,7 +217,7 @@ const giftIcon =
   '<svg viewBox="0 0 48 48"><path d="M24 18C-6 13 14 -7 24 16C34 -7 54 13 24 18" fill="none" stroke="#ffe05c" stroke-width="5"/><rect x="5" y="19" width="38" height="25" rx="3" fill="#ecf8ff"/><rect x="1" y="14" width="46" height="10" rx="2" fill="#53dceb"/><path d="M20 14h8v30h-8Z" fill="#ffc01d"/></svg>'
 const paperIcon =
   '<svg viewBox="0 0 48 48"><rect x="3" y="6" width="42" height="36" rx="4" fill="white"/><path d="M10 15h28M10 23h10m5 0h13M10 31h10m5 0h13" stroke="#254874" stroke-width="4"/></svg>'
-const picked = Number(new URLSearchParams(location.search).get('map') ?? 10)
+const picked = Number(new URLSearchParams(location.search).get('map') ?? 15)
 let map = Number.isInteger(picked) && picked >= 0 && picked < arenas().length ? picked : 10,
   onlineMode = 0,
   region = profile.region || 'eu',
@@ -225,7 +227,7 @@ let map = Number.isInteger(picked) && picked >= 0 && picked < arenas().length ? 
   zoom = false,
   sceneMap = -1,
   revision = -1,
-  networkChoice = appId ? profile.net || 'photon' : 'lan',
+  networkChoice = appId ? 'photon' : 'lan',
   syncState = 'local',
   syncError = '',
   eventNotice = 0
@@ -234,7 +236,7 @@ let eventModels = [],
 function menuText() {
   badge()
   document.documentElement.lang = profile.lang
-  document.title = L('ПероБах! 1.3 • Большое путешествие', 'Perobah! 1.3 • World tour')
+  document.title = L('ПероБах! 1.4 • Большие города', 'Perobah! 1.4 • Big cities')
   $('lang').textContent = profile.lang.toUpperCase()
   $('news').innerHTML = paperIcon + L('Новости', 'News')
   $('event').innerHTML = giftIcon + L('Новый год', 'New Year')
@@ -293,7 +295,7 @@ function gallery(back = hide) {
     'maps',
     L('Карты', 'Maps') + ' <small> / ' + items.length + '</small>',
     '<div id="atlas">' +
-      [10, 11, 12, 13, 14, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6]
+      [15, 16, 17, 10, 11, 12, 13, 14, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6]
         .map(
           (i) =>
             '<button id="map' +
@@ -305,7 +307,11 @@ function gallery(back = hide) {
             '"><span>' +
             items[i] +
             '</span>' +
-            (i >= 10 ? '<em>1.3' + (profile.owned.includes(500 + i) ? ' ✓' : '') + '</em>' : '') +
+            (i >= 15
+              ? '<em>1.4</em>'
+              : i >= 10
+                ? '<em>1.3' + (profile.owned.includes(500 + i) ? ' ✓' : '') + '</em>'
+                : '') +
             '</button>',
         )
         .join('') +
@@ -557,10 +563,16 @@ $('news').onclick = () =>
     'news',
     L('Новости', 'News'),
     '<article class="newsitem wide13"><b>' +
+      '1.4 • Qitin</b><p>' +
+      L(
+        'Три больших города, моды, сон и сиденья. В песочнице поставь мебель и нажми H. Стрельба снижает прочность построек.',
+        'Three cities, mods and furniture. Place a seat or bed in Sandbox and press H. Shots damage props.',
+      ) +
+      '</p></article><article class="newsitem wide13"><b>' +
       L('1.3 • Что нового?', '1.3 • What’s new?') +
       '</b><div class="strip13">' +
       cards
-        .slice(10)
+        .slice(10, 15)
         .map((src, i) => '<img src="' + src + '" alt="' + arenas()[10 + i] + '">')
         .join('') +
       '</div><p>' +
@@ -1036,11 +1048,15 @@ const props = [
   'drone',
   'level',
   'delivered',
+  'rest',
+  'sleep',
 ]
+let sentDamage = -1
 function snapshot(s) {
   const packed = networkChoice === 'photon'
-  const full = !packed || sentRevision !== s.revision || time >= sendFull
+  const full = !packed || sentRevision !== s.revision || sentDamage !== s.damageRev || time >= sendFull
   if (full) {
+    sentDamage = s.damageRev
     sentRevision = s.revision
     sendFull = time + 1.5
   }
@@ -1166,14 +1182,19 @@ function connect() {
       } else if (!isHost && t === 'frame' && d && Array.isArray(d.players)) {
         if (Array.isArray(d.players[0]))
           d.players = d.players.map((row) => Object.fromEntries(props.map((key, i) => [key, row[i]])))
-        if (d.sandbox && !d.boxes && (waiting || d.revision !== state?.revision)) return
+        if (
+          d.sandbox &&
+          !d.boxes &&
+          (waiting || d.revision !== state?.revision || d.damageRev !== state?.damageRev)
+        )
+          return
         if (waiting && d.over) {
           failed(L('Матч окончен', 'Game over'))
           return
         }
         if (!d.players.some((p) => p.id === local)) return
         if (!d.boxes) d.boxes = state?.boxes || layout(d.map)
-        if (isCity(d.map)) d.boxes.city = true
+        if (isCity(d.map)) d.boxes.city = d.map
         if (waiting) {
           waiting = false
           launch(d)
@@ -1238,20 +1259,27 @@ function launch(remote) {
       mode === 1 && onlineMode === 1,
       mode === 1 ? onlineMode : 0,
     )
-  if (!scene || sceneMap !== state.map) {
+  if (!remote && state.sandbox && selectedPack) state.mod = selectedPack
+  if (!scene || sceneMap !== state.map || scene.userData.modded || state.mod?.sky) {
     if (scene) {
       releaseScene(scene)
       boxGroup = null
     }
     sceneMap = state.map
     scene =
-      sceneMap >= 7
+      sceneMap >= 7 && !isCity(sceneMap)
         ? districtScene(sceneMap)
         : isCity(sceneMap)
           ? city(T, sceneMap, mobile)
           : setupScene(false, mobile, sceneMap)
     camera = new T.PerspectiveCamera(63, 1, 0.054, 155)
   }
+  if (state.mod?.sky && /^#[a-f0-9]{6}$/i.test(state.mod.sky)) {
+    scene.background = new T.Color(state.mod.sky)
+    if (scene.fog) scene.fog.color.set(state.mod.sky)
+    scene.userData.modded = true
+  }
+  $('modName').textContent = state.mod ? 'Qitin · ' + state.mod.name : ''
   if (state.map === 1 && !state.sandbox)
     eventModels = giftSpots.map(([x, z]) => present(scene, x, z, 0.948, 0xfc1c49))
   if ((state.map === 7 || isCity(state.map)) && !scene.userData.sign) {
@@ -1320,6 +1348,13 @@ function rebuild() {
   tv.refresh(scene, state.boxes)
   renderer.shadowMap.needsUpdate = true
 }
+let intentionalExit = false
+function unlockView() {
+  if (document.pointerLockElement) {
+    intentionalExit = true
+    document.exitPointerLock?.()
+  }
+}
 function grab() {
   if (!mobile && state && !paused && !document.pointerLockElement)
     try {
@@ -1335,7 +1370,7 @@ function leave() {
   resize()
   clearWorld()
   hide()
-  document.exitPointerLock?.()
+  unlockView()
   $('hud').hidden = true
   $('menu').hidden = false
   renderer.shadowMap.needsUpdate = true
@@ -1344,7 +1379,7 @@ function pause() {
   if (paused || !state || finished) return
   paused = true
   resetKeys()
-  document.exitPointerLock?.()
+  unlockView()
   popup(
     'pause',
     mode === 1
@@ -1373,7 +1408,7 @@ function finish(p) {
   quiet()
   if (finished) return
   finished = paused = true
-  document.exitPointerLock?.()
+  unlockView()
   let rank = [...state.players].sort((a, b) => b.score - a.score)
   let win = state.teams
       ? state.points[p.team] > state.points[3 - p.team]
@@ -1430,7 +1465,7 @@ function sheet() {
   paused = true
   zoom = false
   resetKeys()
-  document.exitPointerLock?.()
+  unlockView()
 }
 function roster() {
   if (!state || mode !== 1 || finished) return
@@ -1599,7 +1634,7 @@ $('travel').onclick = () => {
   let stops = list('СЗ|Север|СВ|Запад|Центр|Восток|ЮЗ|Юг|ЮВ', 'NW|North|NE|West|Center|East|SW|South|SE')
   popup(
     'travel',
-    L('Мегаполис', 'Metro') + ' • ' + dimension(state.map),
+    arenas()[state.map],
     '<p>' +
       L('Выбери район для перемещения.', 'Select a district to travel.') +
       '</p><div class="tiles">' +
@@ -1752,6 +1787,7 @@ window.addEventListener('keydown', (e) => {
   if (!state || paused) return
   if (e.code === 'Tab') e.preventDefault()
   if (!e.repeat) {
+    if (e.code === 'KeyH' && state.sandbox) return $('rest').click()
     if (e.code === 'KeyY' && state.sandbox) return tvMenu()
     if (e.code === 'KeyM' && !$('travel').hidden) return $('travel').click()
     if (mode === 1 && (e.code === 'Slash' || e.key === '/' || e.code === 'KeyC')) {
@@ -1802,6 +1838,10 @@ window.addEventListener('blur', () => {
   if (mode !== 1 && state) pause()
 })
 document.addEventListener('pointerlockchange', () => {
+  if (intentionalExit) {
+    intentionalExit = false
+    return
+  }
   if (document.activeElement !== $('line') && !document.pointerLockElement && state && !paused && !mobile)
     pause()
 })
@@ -1877,8 +1917,9 @@ function input() {
 const temp = new T.Vector3()
 function placeCamera(p) {
   let dir = new T.Vector3(sin(yaw) * cos(pitch), -sin(pitch), -cos(yaw) * cos(pitch))
-  let y = p.y + 2.35
-  let d = mobile ? 4.22 : 4.29
+  if (p.rest) dir.set(sin(yaw) * cos(0.55), -sin(0.55), -cos(yaw) * cos(0.55))
+  let y = p.rest ? 1.38 : p.y + 2.35
+  let d = p.rest ? 5.4 : mobile ? 4.22 : 4.29
   for (let r = 0.1; r <= d; r += 0.1) {
     let x = p.x - r * dir.x,
       z = p.z - r * dir.z,
@@ -1947,7 +1988,22 @@ function drawBird(q, p, d) {
     m.drone.position.set(1.94, 3.54 + 0.15 * sin(time * 3 + q.scarf), -0.35)
     m.drone.rotation.z = 0.06 * cos(time * 2)
   }
-  m.gun.visible = !state.rp
+  if (q.rest) {
+    const seat = state.boxes.find((o) => o.uid === q.rest)
+    if (seat) {
+      const angle = (-(seat.turn || 0) * pi) / 2
+      m.root.rotation.y = angle
+      m.root.position.y = q.sleep ? 1.32 : 0.43
+      m.body.rotation.z = q.sleep ? pi / 2 : 0
+      m.feet.forEach((f) => (f.rotation.x = -1.24))
+      if (q.sleep) {
+        m.root.position.x += 0.85 * cos(angle)
+        m.root.position.z -= 0.85 * sin(angle)
+      }
+    }
+  }
+  m.feet.forEach((f) => (f.visible = !q.sleep))
+  m.gun.visible = !state.rp && !q.rest
   m.gun.rotation.x =
     (q.reload ? -0.65 : 0) + q.pitch - 0.1 - q.kick - (q.gun === 16 || q.gun === 17 ? q.kick * 17 : 0)
   m.gun.rotation.z = q.gun === 11 ? time * q.spin * 16 : 0
@@ -2237,6 +2293,7 @@ function playFrame(dt) {
     return
   }
   if (revision !== state.revision) rebuild()
+  itemHUD(p)
   updateEvent(p)
   tourEgg(p)
   const secret =
@@ -2429,7 +2486,7 @@ function closeLine() {
 }
 $('line').onfocus = () => {
   resetKeys()
-  document.exitPointerLock?.()
+  unlockView()
 }
 $('send').onsubmit = (e) => {
   e.preventDefault()
@@ -2542,3 +2599,117 @@ function validInput(id, d, p) {
 }
 
 if (new URLSearchParams(location.search).get('news') === '1') $('news').click()
+let selectedPack = null
+function selectPack(pack) {
+  selectedPack = pack ? readPack(pack) : null
+  $('mods').textContent = pack ? 'Qitin ✓' : 'Qitin'
+  try {
+    localStorage.qitin14 = JSON.stringify(selectedPack)
+  } catch {}
+  if (pack) document.querySelectorAll('#choices button')[2].click()
+}
+function workshop() {
+  popup(
+    'mods',
+    'Qitin • Workshop',
+    '<p>' +
+      L(
+        'Моды работают в песочнице и RP. Правила выбирает ведущий.',
+        'Mods work in Sandbox and RP. The host chooses the rules.',
+      ) +
+      '</p><p id="modStatus"></p>' +
+      packs
+        .map((pack, i) =>
+          btn(
+            'pack14' + i,
+            pack.name +
+              ' · ' +
+              [
+                L('Лунные прыжки', 'Moon jumps'),
+                L('Тройная прочность', 'Triple durability'),
+                L('Спринт', 'Sprint'),
+                L('Хрупкий мир', 'Fragile world'),
+              ][i],
+            'navy',
+          ),
+        )
+        .join('') +
+      '<input hidden type="file" id="modFile" accept=".json,application/json">' +
+      btn('modOpen', L('Загрузить мод', 'Load mod') + ' · JSON') +
+      btn('modReset', L('Без модов', 'No mods'), 'navy') +
+      '<a class="labLink" target="_blank" rel="noopener" href="https://larpewryipewr.github.io/easylaunch/#qitin">EasyLauncher ↗</a>',
+    hide,
+  )
+  $('modStatus').textContent = selectedPack
+    ? '✓ ' +
+      selectedPack.name +
+      ' · ↓ ' +
+      selectedPack.gravity +
+      '× · ↑ ' +
+      selectedPack.jump +
+      '× · HP ' +
+      selectedPack.strength +
+      '× · » ' +
+      selectedPack.speed +
+      '×'
+    : ''
+  packs.forEach(
+    (v, i) =>
+      ($('pack14' + i).onclick = () => {
+        selectPack(v)
+        workshop()
+      }),
+  )
+  $('modReset').onclick = () => {
+    selectPack(null)
+    workshop()
+  }
+  $('modOpen').onclick = () => $('modFile').click()
+  $('modFile').onchange = async (e) => {
+    try {
+      const f = e.target.files[0]
+      if (!f) return
+      if (f.size > 2048) throw Error()
+      selectPack(readPack(JSON.parse(await f.text())))
+      workshop()
+    } catch {
+      toast(L('Ошибка мода Qitin', 'Invalid Qitin mod'))
+    }
+  }
+}
+$('mods').onclick = workshop
+try {
+  if (location.hash.startsWith('#qitin=')) {
+    let raw = location.hash.slice(7)
+    if (raw.length > 4096) throw Error()
+    selectPack(JSON.parse(decodeURIComponent(raw)))
+    history.replaceState(null, '', location.pathname + location.search)
+  } else if (localStorage.qitin14) selectPack(JSON.parse(localStorage.qitin14))
+} catch {
+  toast(L('Ошибка мода Qitin', 'Invalid Qitin mod'))
+}
+$('rest').onclick = () => {
+  if (!paused && state?.sandbox) my.use = true
+}
+function itemHUD(p) {
+  const seat = state.sandbox && nearItem(state, p, true)
+  const b = state.sandbox && (state.boxes.find((v) => v.uid && v.uid === p.rest) || nearItem(state, p))
+  $('itemHP').hidden = !b
+  if (b) {
+    const text = stuff()[b.item] + '  ·  ' + b.hp + ' / ' + b.maxHp + ' HP'
+    if ($('itemHP').textContent !== text) $('itemHP').textContent = text
+  }
+  $('rest').hidden = !p.hp || (!seat && !p.rest)
+  if (!$('rest').hidden) {
+    let text =
+      (p.rest
+        ? p.sleep
+          ? L('Проснуться', 'Wake up')
+          : L('Встать', 'Stand up')
+        : seat.item === 6
+          ? L('Спать', 'Sleep')
+          : L('Сесть', 'Sit')) + (mobile ? '' : ' [H]')
+    if ($('rest').textContent !== text) $('rest').textContent = text
+  }
+  $('sleep').hidden = !p.sleep
+}

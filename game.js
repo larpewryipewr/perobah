@@ -1,3 +1,4 @@
+import { furniture, impact, damageItem } from './furniture.js'
 import { plan } from './places.js'
 import { capacity, hatsList, suits, boots } from './data.js'
 import { isCity, dimension, collideCity, nearby } from './district.js'
@@ -24,8 +25,8 @@ for (let i = 0; i < 4; i++) {
   }
 }
 export function layout(map) {
-  if (map >= 7) return plan(map)
-  if (isCity(map)) return Object.assign([], { city: true })
+  if (map >= 7 && !isCity(map)) return plan(map)
+  if (isCity(map)) return Object.assign([], { city: map })
   if (!map) return obstacles.slice()
   let boxes = []
   let coords = [
@@ -110,7 +111,7 @@ const spots = [
 const dist = (a, b) => hypot(a.x - b.x, a.z - b.z)
 export function block(x, y, z, boxes, r = 0.01) {
   return (
-    (boxes.city && collideCity(x, y, z, r)) ||
+    (boxes.city && collideCity(x, y, z, r, boxes.city)) ||
     boxes.find(
       (o) => abs(o.x - x) < (o.w || 2) / 2 + r && abs(o.z - z) < (o.d || 2) / 2 + r && y < o.h - 0.002,
     )
@@ -150,6 +151,8 @@ function spawn(s, p) {
     a: Math.atan2(-x, z),
     pitch: 0.13,
     hp: 100,
+    rest: 0,
+    sleep: false,
     wait: 0,
     shield: 2,
     cd: 0.22,
@@ -257,6 +260,7 @@ export function start(id, profile, sandbox, map = 0, teams = false, mode = 0) {
     traps: [],
     marks: [],
     revision: 0,
+    damageRev: 0,
     sandbox,
     over: false,
     seq: 0,
@@ -270,7 +274,7 @@ export function construct(s, p, item = 8, rotate = 0, preview = false) {
   const x = Math.round((p.x + sin(p.a) * 3) / 2) * 2,
     z = Math.round((p.z - cos(p.a) * 3) / 2) * 2
   if (max(abs(x), abs(z)) > s.edge - 2) return 'За границей арены'
-  if (isCity(s.map) && collideCity(x, 0, z, 1)) return 'Место занято'
+  if (isCity(s.map) && collideCity(x, 0, z, 1, s.map)) return 'Место занято'
   let i = s.boxes.findIndex((o) => o.x === x && o.z === z)
   if (i >= 0) {
     if (s.boxes[i].arch) return 'Место занято'
@@ -291,7 +295,22 @@ export function construct(s, p, item = 8, rotate = 0, preview = false) {
   if (s.boxes.some((b) => abs(b.x - x) < ((b.w || 2) + w) / 2 && abs(b.z - z) < ((b.d || 2) + d) / 2))
     return 'Место занято'
   if (preview) return { x, z, h, w, d, item, turn }
-  s.boxes.push({ x, z, h, w, d, item, turn, ...(item === 2 ? { tv: s.revision + 1, on: false } : {}) })
+  const hp = Math.round(
+    (item === 1 ? 220 : [0, 2, 4, 12, 16].includes(item) ? 60 : 110) * (s.mod?.strength || 1),
+  )
+  s.boxes.push({
+    uid: s.revision + 1,
+    hp,
+    maxHp: hp,
+    x,
+    z,
+    h,
+    w,
+    d,
+    item,
+    turn,
+    ...(item === 2 ? { tv: s.revision + 1, on: false } : {}),
+  })
   s.revision++
   return 'Блок поставлен'
 }
@@ -356,6 +375,7 @@ function fx(s, k, o, t = 0.21, extra = {}) {
   return f
 }
 function line(s, p, t, k, d = 0.125) {
+  if (k !== 14) damageItem(s, t.target, k === 10 ? 88 : k === 9 ? 12 : k === 5 ? 8 : 24)
   return fx(s, k, { x: p.x, y: p.y + 1.17, z: p.z }, d, { to: [t.x, t.y, t.z], owner: p.id })
 }
 function push(q, a, speed, h) {
@@ -368,10 +388,11 @@ export function trace(s, p, k, a, v, len) {
     Z = -cos(a),
     dy = -Math.tan(v),
     base = p.y + 2.35
-  let end = len,
+  let target,
+    end = len,
     hits = []
   if (k !== 20) {
-    for (let o of isCity(s.map) ? [...s.boxes, ...nearby(p.x, p.z, len)] : s.boxes) {
+    for (let o of isCity(s.map) ? [...s.boxes, ...nearby(p.x, p.z, len, s.map)] : s.boxes) {
       let l = (o.x - (o.w || 2) / 2 - p.x) / (X || 1e-8),
         r = (o.x + (o.w || 2) / 2 - p.x) / (X || 1e-8)
       let b = (o.z - (o.d || 2) / 2 - p.z) / (Z || 1e-8),
@@ -383,7 +404,10 @@ export function trace(s, p, k, a, v, len) {
         if (dy > 0) t = max(t, (o.base - base) / dy)
         else if (base + dy * t < o.base) continue
       }
-      if (t <= t2 && t < end && base + t * dy <= o.h + 0.001) end = t
+      if (t <= t2 && t < end && base + t * dy <= o.h + 0.001) {
+        end = t
+        target = o
+      }
     }
     if (dy < 0) end = min(end, -base / dy)
   }
@@ -402,7 +426,13 @@ export function trace(s, p, k, a, v, len) {
     hits.length = 1
     end = hits[0].t
   }
-  return { hits, x: p.x + X * end, y: base + end * dy, z: p.z + Z * end }
+  return {
+    target: !hits.length && base + end * dy >= -0.01 ? target : null,
+    hits,
+    x: p.x + X * end,
+    y: base + end * dy,
+    z: p.z + Z * end,
+  }
 }
 function shoot(s, p, k, a, v, velocity, gravity, ttl = 2, variant = 0) {
   s.shots.push({
@@ -655,6 +685,7 @@ function projectiles(s, dt) {
       next.push(b)
       continue
     }
+    impact(s, b, q ? null : block(b.x, b.y, b.z, s.boxes, 0.08))
     if (b.k >= 24 && b.k <= 35) {
       if (!q && b.k === 27 && b.y <= 0.1 && b.variant === 0 && b.ttl > 0) {
         b.y = 0.12
@@ -748,12 +779,15 @@ export function tick(s, inputs, dt) {
     ])
       p[k] = max(0, p[k] - dt)
     if (!p.hp) {
+      p.rest = 0
+      p.sleep = false
       p.wait -= dt
       if (p.wait <= 0) spawn(s, p)
       continue
     }
     if (!p.regen) p.hp = min(100, p.hp + dt * 6)
     let c = p.bot ? brain(s, p) : inputs[p.id] || {}
+    if (furniture(s, p, c, dt)) continue
     if (s.rp) {
       if (p.role === 2 && hypot(p.x, p.z - (p.delivered % 2 ? -8 : 8)) < 1.6) p.delivered++
       if (Number.isInteger(c.role) && c.role >= 0 && c.role < 6) p.role = c.role
@@ -804,12 +838,13 @@ export function tick(s, inputs, dt) {
       l = hypot(x, z)
     p.run = min(l, 1)
     let d = ((dt * (p.bot ? 3.57 : 6.7)) / max(l, 1)) * (p.chill ? 0.5 : 1) * (p.gun === 11 ? 0.65 : 1)
+    d *= s.mod?.speed || 1
     if (isCity(s.map) && s.sandbox && c.fast) d *= 4
     let floor = block(p.x, -1, p.z, s.boxes, 0.394),
       h = floor?.h || 0
     if (p.y <= h + 0.01 && p.vy <= 0) {
       if (floor?.item === 15) p.vy = 16
-      else if (c.jump) p.vy = 9.87
+      else if (c.jump) p.vy = 9.87 * (s.mod?.jump || 1)
     }
     for (let m of s.traps)
       if (m.ttl > 0 && m.arm <= 0 && dist(m, p) < 1.13 && abs(m.y - p.y) < 0.6) {
@@ -827,7 +862,7 @@ export function tick(s, inputs, dt) {
         p.vy = clamp((target.y - p.y + 0.4) * 4, -7, 14)
       }
     }
-    p.vy -= 20 * dt
+    p.vy -= 20 * dt * (s.mod?.gravity || 1)
     p.y += p.vy * dt
     if (p.y < h) {
       p.y = h
@@ -837,8 +872,8 @@ export function tick(s, inputs, dt) {
     if (
       s.boxes.city &&
       p.y > 2.42 &&
-      !collideCity(p.x, 0, p.z, 0.394) &&
-      collideCity(p.x, 4.2, p.z, 0.394)?.base
+      !collideCity(p.x, 0, p.z, 0.394, s.map) &&
+      collideCity(p.x, 4.2, p.z, 0.394, s.map)?.base
     ) {
       p.y = 2.42
       p.vy = min(0, p.vy)

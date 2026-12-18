@@ -13,8 +13,8 @@ export function list(a, b) {
 }
 export const arenas = () =>
   list(
-    'Ферма|Снежный городок|Лунная база|Каньон|Мегаполис 1024×1024|Мегаполис 2048×2048|Мегаполис 4096×4096|v1xelHouse|Порт маяка|Неон-парк|Остров сокровищ|Карамельная бухта|Сад сакуры|Кратер магмы|Небесный порт',
-    'Farm|Snow village|Moon base|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Beacon Harbor|Neon Park|Treasure Island|Candy Bay|Cherry Garden|Magma Crater|Sky Harbor',
+    'Ферма|Снежный городок|Лунная база|Каньон|Мегаполис 1024×1024|Мегаполис 2048×2048|Мегаполис 4096×4096|v1xelHouse|Порт маяка|Неон-парк|Остров сокровищ|Карамельная бухта|Сад сакуры|Кратер магмы|Небесный порт|Полярный посёлок 1024×1024|Киберсити 2048×2048|Солнечная долина 4096×4096',
+    'Farm|Snow village|Moon base|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Beacon Harbor|Neon Park|Treasure Island|Candy Bay|Cherry Garden|Magma Crater|Sky Harbor|Polar Village 1024×1024|Cyber City 2048×2048|Sun Valley 4096×4096',
   )
 export const modes = () =>
   list(

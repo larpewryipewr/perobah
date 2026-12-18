@@ -1,4 +1,4 @@
-# Сборка ПероБах! 1.3
+# Сборка ПероБах! 1.4
 
 ## Веб-клиент
 
@@ -17,7 +17,7 @@
 
 ## iOS 16+ на ARM64
 
-После сборки клиента на Mac с Xcode и установленным SDK iPhoneOS выполни `bash ios/build.sh`. Получится build/ios/Perobah-1.3-iOS-unsigned.ipa. В GitHub Actions выбери Perobah iOS, затем Run workflow. После успешного запуска скачай артефакт Perobah-iOS-unsigned.
+После сборки клиента на Mac с Xcode и установленным SDK iPhoneOS выполни `bash ios/build.sh`. Получится build/ios/Perobah-1.4-iOS-unsigned.ipa. В GitHub Actions выбери Perobah iOS, затем Run workflow. После успешного запуска скачай артефакт Perobah-iOS-unsigned.
 
 Архив содержит приложение для устройства, а не для симулятора. Для установки нужны сертификат Apple, разрешённый Bundle ID и соответствующий provisioning profile. Для подписанной сборки можно создать в Xcode проект iOS App на Objective-C с UIKit. Выбери свою Team и автоматическую подпись. Замени шаблон точки входа и делегата на ios/main.m, отключи конфигурацию сцен и основной storyboard, добавь WebKit и включи assets/index.html в Copy Bundle Resources. Перенеси параметры ориентации, локальной сети и микрофона из ios/info.py, настрой AppIcon, выбери своё устройство и запусти Product → Run. В репозитории нет профиля и сертификата. Публикация в App Store требует отдельной подготовки.
 

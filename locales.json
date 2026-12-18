@@ -687,10 +687,6 @@
     "No disponible",
     "Nicht verfügbar"
   ],
-  "Farm|Snow village|Moon base|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Beacon Harbor|Neon Park|Treasure Island|Candy Bay|Cherry Garden|Magma Crater|Sky Harbor": [
-    "Granja|Pueblo nevado|Base lunar|Cañón|Metrópolis 1024×1024|Metrópolis 2048×2048|Metrópolis 4096×4096|v1xelHouse|Puerto del Faro|Parque Neón|Isla del tesoro|Bahía de caramelo|Jardín de cerezos|Cráter de magma|Puerto celeste",
-    "Bauernhof|Schneedorf|Mondbasis|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Leuchthafen|Neonpark|Schatzinsel|Zuckerbucht|Kirschgarten|Magmakrater|Wolkenhafen"
-  ],
   "No hat|Cap|Cowboy|Pilot|Crown|Samurai|Santa|Fur hat|Top hat|Cat|Chef|Elf|Captain|Donut|Fox ears|Volcano|Aviator|Crab|Wizard|Panda|Dinosaur|Alien|DJ|Sunflower|Mushroom|Pearl|Golden Egg": [
     "Sin gorro|Gorra|Vaquero|Piloto|Corona|Samurái|Santa|Gorro ruso|Sombrero|Gato|Chef|Duende|Capitán|Dona|Orejas de zorro|Volcán|Aviador|Cangrejo|Mago|Panda|Dinosaurio|Alien|DJ|Girasol|Seta|Perla|Huevo de oro",
     "Ohne Hut|Kappe|Cowboy|Pilot|Krone|Samurai|Nikolaus|Pelzmütze|Zylinder|Katze|Koch|Elf|Kapitän|Donut|Fuchsohren|Vulkan|Flieger|Krabbe|Zauberer|Panda|Dino|Alien|DJ|Sonnenblume|Pilz|Perle|Goldenes Ei"
@@ -774,5 +770,65 @@
   "Talking": [
     "Hablando",
     "Du sprichst"
+  ],
+  "Farm|Snow village|Moon base|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Beacon Harbor|Neon Park|Treasure Island|Candy Bay|Cherry Garden|Magma Crater|Sky Harbor|Polar Village 1024×1024|Cyber City 2048×2048|Sun Valley 4096×4096": [
+    "Granja|Pueblo nevado|Base lunar|Cañón|Metrópolis 1024×1024|Metrópolis 2048×2048|Metrópolis 4096×4096|v1xelHouse|Puerto del Faro|Parque Neón|Isla del tesoro|Bahía de caramelo|Jardín de cerezos|Cráter de magma|Puerto celeste|Pueblo polar 1024×1024|Ciberciudad 2048×2048|Valle del Sol 4096×4096",
+    "Bauernhof|Schneedorf|Mondbasis|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Leuchthafen|Neonpark|Schatzinsel|Zuckerbucht|Kirschgarten|Magmakrater|Wolkenhafen|Polardorf 1024×1024|Cyberstadt 2048×2048|Sonnental 4096×4096"
+  ],
+  "Perobah! 1.4 • Big cities": [
+    "Perobah 1.4 • Ciudades",
+    "Perobah 1.4 • Großstädte"
+  ],
+  "Sleep": [
+    "Dormir",
+    "Schlafen"
+  ],
+  "Sit": [
+    "Sentarse",
+    "Sitzen"
+  ],
+  "Wake up": [
+    "Despertar",
+    "Aufwachen"
+  ],
+  "Stand up": [
+    "Levantarse",
+    "Aufstehen"
+  ],
+  "Mods work in Sandbox and RP. The host chooses the rules.": [
+    "Mods para Sandbox y RP. El anfitrión elige las reglas.",
+    "Mods für Sandbox und RP. Der Host wählt die Regeln."
+  ],
+  "Moon jumps": [
+    "Saltos lunares",
+    "Mondsprünge"
+  ],
+  "Triple durability": [
+    "Triple resistencia",
+    "Dreifache Haltbarkeit"
+  ],
+  "Sprint": [
+    "Carrera",
+    "Sprint"
+  ],
+  "Fragile world": [
+    "Mundo frágil",
+    "Zerbrechliche Welt"
+  ],
+  "Load mod": [
+    "Importar mod",
+    "Mod laden"
+  ],
+  "No mods": [
+    "Sin mods",
+    "Ohne Mods"
+  ],
+  "Invalid Qitin mod": [
+    "Mod no válido",
+    "Ungültiger Mod"
+  ],
+  "Three cities, mods and furniture. Place a seat or bed in Sandbox and press H. Shots damage props.": [
+    "Tres ciudades, mods y muebles. Coloca una cama o silla y pulsa H. Los disparos dañan objetos.",
+    "Drei Städte, Mods und Möbel. Stelle ein Bett oder einen Stuhl auf und drücke H. Schüsse beschädigen Objekte."
   ]
 }

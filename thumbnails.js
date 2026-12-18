@@ -34,8 +34,9 @@ import { city, isCity } from './district.js'
 const lens = new T.PerspectiveCamera(54, 1.85, 0.1, 142)
 renderer.setSize(592, 320)
 const cards = []
-for (let i = 0; i < 15; i++) {
-  const stage = i >= 7 ? districtScene(i) : isCity(i) ? city(T, i, false) : setupScene(false, true, i)
+for (let i = 0; i < 18; i++) {
+  const stage =
+    i >= 7 && !isCity(i) ? districtScene(i) : isCity(i) ? city(T, i, false) : setupScene(false, true, i)
   for (let b of layout(i)) prop(stage, b, i)
   stage.userData.follow?.({ x: 0, z: 0 })
   const shot = [
@@ -54,6 +55,9 @@ for (let i = 0; i < 15; i++) {
     [6, 5.8, 17, 0, 3, 0],
     [-14, 8, 17, 1, 3, 0],
     [10, 7, 17, -1, 4, 0],
+    [0, 14, 24, 14, 2, 4],
+    [3, 20, 6, 16, 14, -15],
+    [-3, 18, -6, -16, 5, 12],
   ][i]
   lens.position.set(...shot.slice(0, 3))
   lens.lookAt(...shot.slice(3))

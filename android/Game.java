@@ -49,7 +49,7 @@ public class Game extends Activity {
                 choose=cb;
                 Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("video/*");
+                i.setType(params.getAcceptTypes().length>0 && params.getAcceptTypes()[0].startsWith("video") ? "video/*" : "*/*");
                 try {startActivityForResult(i,42);}
                 catch(android.content.ActivityNotFoundException e){choose=null;cb.onReceiveValue(null);}
                 return true;
@@ -58,7 +58,7 @@ public class Game extends Activity {
         web.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest req){
                 String u=req.getUrl().toString();
-                if(u.equals("https://easycode-lab.ru/projects/easycode44712237") || u.equals("https://t.me/v1xe1") || u.equals("https://github.com/larpewryipewr/perobah")){
+                if(u.equals("https://larpewryipewr.github.io/easylaunch/#qitin") || u.equals("https://easycode-lab.ru/projects/easycode44712237") || u.equals("https://t.me/v1xe1") || u.equals("https://github.com/larpewryipewr/perobah")){
                     try{startActivity(new Intent(Intent.ACTION_VIEW,req.getUrl()));}catch(android.content.ActivityNotFoundException ignored){}
                 }
                 return true; }

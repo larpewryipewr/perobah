@@ -48,7 +48,7 @@ for (let j = 0; j < 4; j++) {
   )
 }
 import { giftSpots, block, layout, trace } from './game.js'
-for (let map = 0; map < 15; map++) {
+for (let map = 0; map < 18; map++) {
   let m = start('me', profile, false, map)
   for (let q of m.players) assert(!block(q.x, 0, q.z, m.boxes, 0.394))
 }
@@ -209,7 +209,7 @@ console.log('PASS city sizes and travel, duel, RP, TV power, locked gear, 15 pla
 import { capacity, language, arenas, names, stuff, modes } from './data.js'
 import cards from './cards.json' with { type: 'json' }
 import { acceptChat } from './chat.js'
-assert.equal(cards.length, 15)
+assert.equal(cards.length, 18)
 for (const lng of ['ru', 'en', 'es', 'de']) {
   language(lng)
   assert.equal(arenas().length, cards.length)
@@ -342,3 +342,33 @@ for (const command of [{ place: 52, turn: 1 }, { turn: -1, place: 2 }, { tv: 1 }
 assert(legalControl({ gun: 2, x: -1, z: 0.25, a: -12, pitch: 0.4, fire: true }, client, arena, 52))
 assert(legalControl({ place: 51, turn: 3, role: 2, tv: 2, power: false }, client, box, 52))
 console.log('PASS command bounds, forged state, restricted actions and inventory')
+import { readPack, packs } from './mods.js'
+import { nearItem, damageItem } from './furniture.js'
+assert.throws(() => readPack({ ...packs[0], url: 'test' }))
+assert.throws(() => readPack({ ...packs[0], strength: -1 }))
+for (const map of [15, 16, 17]) {
+  let world = start('p', profile, true, map),
+    a = world.players[0]
+  assert.equal(world.edge, 512 * 2 ** (map - 15))
+  world.mod = packs[1]
+  for (const item of [4, 5, 6, 16, 22, 31]) {
+    Object.assign(a, { x: 0, z: 16, y: 0, a: 0 })
+    construct(world, a, item)
+    const b = nearItem(world, a, true)
+    assert.equal(b.item, item)
+    assert.equal(b.hp, item === 4 || item === 16 ? 180 : 330)
+    tick(world, { p: { use: true } }, 0.01)
+    assert.equal(a.rest, b.uid)
+    assert.equal(a.sleep, item === 6)
+    tick(world, { p: { jump: true } }, 0.01)
+    assert.equal(a.rest, 0)
+    damageItem(world, b, 1000)
+    assert(!world.boxes.length)
+    assert.equal(world.boxes.city, map)
+  }
+  Object.assign(a, { x: 0, z: 16, y: 0, a: 0, cd: 0, pitch: 0.1 })
+  construct(world, a, 1)
+  for (let i = 0; i < 80; i++) tick(world, { p: { fire: true, a: 0, pitch: 0.1 } }, 0.01)
+  assert(world.boxes[0].hp < world.boxes[0].maxHp)
+}
+console.log('PASS 1.4 cities, Qitin, furniture, prop damage, destruction')

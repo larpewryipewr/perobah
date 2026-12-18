@@ -16,13 +16,16 @@ const descriptions = [
   'Пройди под красными воротами и загляни в дальний угол цветущего сада.',
   'Кристаллы и базальтовые уступы укроют тебя среди огненных вулканов.',
   'Среди облаков, ракет и дирижаблей спрятано золотое яйцо. Проверь дальний край причала.',
+  '1024 × 1024. Заснеженные крыши, невысокие дома и парки. Для слабых ноутбуков.',
+  '2048 × 2048. Ищи укрытия под неоновыми вывесками высоток.',
+  '4096 × 4096. В песочнице нажми M и выбери один из девяти районов пустынного города.',
 ]
 const dialog = $('detail')
-const order = [10, 11, 12, 13, 14, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6]
+const order = [15, 16, 17, 10, 11, 12, 13, 14, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6]
 for (const id of order) {
   const b = document.createElement('button')
   b.className = 'card'
-  b.hidden = id < 10
+  b.hidden = order.indexOf(id) >= 5
   b.innerHTML =
     '<img loading="lazy" alt="" src="site/map' +
     id +
@@ -51,7 +54,7 @@ $('all').onclick = () => {
     .forEach((b) => (b.hidden = full))
   $('all').setAttribute('aria-expanded', !full)
   $('all').firstChild.textContent = full ? 'Все карты ' : 'Свернуть '
-  $('maps').querySelector('h2').innerHTML = full ? 'Новые <span>карты</span>' : 'Все <span>карты</span>'
+  $('maps').querySelector('h2').innerHTML = full ? 'Карты <span>сезона</span>' : 'Все <span>карты</span>'
 }
 function menu(show) {
   $('links').classList.toggle('open', show)
@@ -70,7 +73,7 @@ function highlight() {
 }
 addEventListener('scroll', highlight, { passive: true })
 highlight()
-const prefix = 'https://raw.githubusercontent.com/larpewryipewr/perobah/downloads-1.3/Perobah-1.3-public'
+const prefix = 'https://raw.githubusercontent.com/larpewryipewr/perobah/downloads-1.4/Perobah-1.4-public'
 for (let [name, suffix, info] of [
   ['Android', '-Android.apk', 'APK • Android 8+'],
   ['Windows', '-Windows.zip', 'ZIP • x64'],
