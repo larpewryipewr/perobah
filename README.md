@@ -4,4 +4,4 @@
 
 В этой сборке 1.4 подключены Photon и Firebase. Нажми / для ввода текста и удерживай V для голосовой связи. На телефоне удерживай «Голос». Приложение iOS собрано без подписи. Для установки потребуются сертификат Apple и профиль подготовки.
 
-[Исходный код](https://github.com/larpewryipewr/perobah/tree/00cea7fe37ca5947ee27bb4783751c6df56a2a32) · [Инструкции](https://github.com/larpewryipewr/perobah/blob/00cea7fe37ca5947ee27bb4783751c6df56a2a32/Readme.txt)
+[Исходный код](https://github.com/larpewryipewr/perobah/tree/de6337c0e98cc637e43575bf7c7d5f9208ba6780) · [Инструкции](https://github.com/larpewryipewr/perobah/blob/de6337c0e98cc637e43575bf7c7d5f9208ba6780/Readme.txt)
