@@ -1,3 +1,4 @@
+import { hiddenEggs } from './places.js'
 import { acceptChat } from './chat.js'
 import cards from './cards.json'
 import { capacity } from './data.js'
@@ -213,7 +214,8 @@ const giftIcon =
   '<svg viewBox="0 0 48 48"><path d="M24 18C-6 13 14 -7 24 16C34 -7 54 13 24 18" fill="none" stroke="#ffe05c" stroke-width="5"/><rect x="5" y="19" width="38" height="25" rx="3" fill="#ecf8ff"/><rect x="1" y="14" width="46" height="10" rx="2" fill="#53dceb"/><path d="M20 14h8v30h-8Z" fill="#ffc01d"/></svg>'
 const paperIcon =
   '<svg viewBox="0 0 48 48"><rect x="3" y="6" width="42" height="36" rx="4" fill="white"/><path d="M10 15h28M10 23h10m5 0h13M10 31h10m5 0h13" stroke="#254874" stroke-width="4"/></svg>'
-let map = 1,
+const picked = Number(new URLSearchParams(location.search).get('map') ?? 10)
+let map = Number.isInteger(picked) && picked >= 0 && picked < arenas().length ? picked : 10,
   onlineMode = 0,
   region = profile.region || 'eu',
   shopTab = 0,
@@ -231,7 +233,7 @@ let eventModels = [],
 function menuText() {
   badge()
   document.documentElement.lang = profile.lang
-  document.title = L('ПероБах! 1.2 • Новые горизонты', 'Perobah! 1.2 • New horizons')
+  document.title = L('ПероБах! 1.3 • Большое путешествие', 'Perobah! 1.3 • World tour')
   $('lang').textContent = profile.lang.toUpperCase()
   $('news').innerHTML = paperIcon + L('Новости', 'News')
   $('event').innerHTML = giftIcon + L('Новый год', 'New Year')
@@ -290,7 +292,7 @@ function gallery(back = hide) {
     'maps',
     L('Карты', 'Maps') + ' <small> / ' + items.length + '</small>',
     '<div id="atlas">' +
-      [7, 8, 9, 0, 1, 2, 3, 4, 5, 6]
+      [10, 11, 12, 13, 14, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6]
         .map(
           (i) =>
             '<button id="map' +
@@ -302,7 +304,7 @@ function gallery(back = hide) {
             '"><span>' +
             items[i] +
             '</span>' +
-            (i >= 7 ? '<em>1.2</em>' : '') +
+            (i >= 10 ? '<em>1.3' + (profile.owned.includes(500 + i) ? ' ✓' : '') + '</em>' : '') +
             '</button>',
         )
         .join('') +
@@ -519,11 +521,84 @@ function wallet() {
   $('retry').disabled = !configured || syncState === 'sync'
 }
 $('coins').onclick = wallet
+function collected13() {
+  return profile.owned.includes(12) && profile.owned.includes(324)
+}
+function eggCount() {
+  return hiddenEggs.filter((_, i) => profile.owned.includes(510 + i)).length
+}
+function tourEgg(p) {
+  const egg = scene?.userData.egg
+  if (!egg) return
+  const id = 500 + state.map
+  egg.visible = !profile.owned.includes(id)
+  if (!egg.visible) return
+  egg.position.y = 0.82 + sin(time * 2.7) * 0.123
+  egg.rotation.y = time * 2.2
+  if (p.hp > 0 && Math.hypot(p.x - egg.position.x, p.z - egg.position.z) < 1.55 && p.y < 2) {
+    egg.visible = false
+    profile.owned.push(id)
+    const all = eggCount() === 5
+    if (all && !profile.owned.includes(26)) profile.owned.push(26)
+    beep(632, 0.37, 1490)
+    toast(
+      all
+        ? L('Открыта шапка «Золотое яйцо»!', 'Golden Egg unlocked!')
+        : L('Золотые яйца', 'Golden eggs') + ' • ' + eggCount() + '/5',
+      3600,
+    )
+    save()
+    cloud()
+  }
+}
 $('news').onclick = () =>
   popup(
     'news',
     L('Новости', 'News'),
-    '<article class="newsitem"><b>' +
+    '<article class="newsitem wide13"><b>' +
+      L('1.3 • Что нового?', '1.3 • What’s new?') +
+      '</b><div class="strip13">' +
+      cards
+        .slice(10)
+        .map((src, i) => '<img src="' + src + '" alt="' + arenas()[10 + i] + '">')
+        .join('') +
+      '</div><p>' +
+      L(
+        'Пять карт, 12 новых пушек, 15 костюмов, 15 шапок, 7 пар обуви и 24 предмета для стройки.',
+        'Take a trip across five islands. Try 12 new blasters, 15 outfits, 15 hats, 7 pairs of shoes and 24 building objects.',
+      ) +
+      '</p><p>' +
+      L(
+        'Найди по золотому яйцу на каждой новой карте, чтобы открыть шапку «Золотое яйцо».',
+        'Find a golden egg on each new map to unlock the Golden Egg hat.',
+      ) +
+      '</p>' +
+      btn(
+        'newsMaps',
+        L('Карты', 'Maps') + ' • ' + L('Золотые яйца', 'Golden eggs') + ' ' + eggCount() + '/5',
+      ) +
+      '</article>' +
+      '<article id="love13" class="newsitem"><b>' +
+      L('Спасибо за 20 лайков!', 'Thanks for 20 likes!') +
+      '</b><button class="shot13" id="photo13" aria-label="' +
+      L('Открыть фото', 'View photo') +
+      '"><img alt="ПероБах! 1.0" src="' +
+      __PB_PHOTO__ +
+      '"><span>♥ 20</span></button><p>' +
+      L(
+        'Спасибо за поддержку на EasyCode Lab! Забирай капитанскую фуражку и пушку «Плюх» в подарок.',
+        'Your support on EasyCode Lab gave us a reason to celebrate. Enjoy a captain’s hat and the Splash blaster!',
+      ) +
+      '</p>' +
+      btn(
+        'gift13',
+        collected13() ? L('Получено', 'Claimed') : L('Забрать подарок', 'Claim gift'),
+        'primary',
+      ) +
+      '<a class="labLink" href="https://easycode-lab.ru/projects/easycode44712237" target="_blank" rel="noopener noreferrer">' +
+      L('Перейти в EasyCode Lab', 'Visit EasyCode Lab') +
+      ' ↗</a></article>' +
+      '<article class="newsitem"><b>' +
       L('ПероБах! 1.2', 'Perobah! 1.2') +
       '</b><p>' +
       L(
@@ -545,6 +620,30 @@ $('news').onclick = () =>
       btn('toEvent', L('Новогоднее событие', 'New Year event'), 'primary'),
     hide,
     () => {
+      $('newsMaps').onclick = () => gallery()
+      $('photo13').onclick = () => {
+        popup(
+          'picture',
+          L('Спасибо за 20 лайков!', 'Thanks for 20 likes!'),
+          '<img style="display:block;width:100%;border-radius:.6em" alt="ПероБах! 1.0" src="' +
+            __PB_PHOTO__ +
+            '">',
+          () => {
+            $('news').click()
+            $('love13').scrollIntoView({ block: 'start' })
+          },
+        )
+      }
+      $('gift13').disabled = collected13()
+      $('gift13').onclick = () => {
+        if (collected13()) return
+        profile.owned = [...new Set([...profile.owned, 12, 324])]
+        save()
+        cloud()
+        beep(680, 0.29, 1280)
+        $('gift13').textContent = L('Получено', 'Claimed')
+        $('gift13').disabled = true
+      }
       $('toEvent').onclick = eventPage
     },
   )
@@ -634,9 +733,16 @@ function openShop() {
       : shopTab === 3
         ? prices[selected]
         : shopTab === 0
-          ? [0, 0, 80, 120, 180, 240, 0, 65, 85, 110, 95, 0][selected]
-          : [0, 50, 90, 120, 150, 180][selected]
-  let locked = code === 11 && !profile.fest
+          ? [
+              0, 0, 80, 120, 180, 240, 0, 65, 85, 110, 95, 0, 0, 75, 125, 150, 185, 75, 225, 100, 150, 175,
+              250, 100, 125, 260, 0,
+            ][selected]
+          : [
+              0, 50, 90, 120, 150, 180, 75, 100, 125, 160, 175, 200, 225, 100, 175, 225, 130, 100, 85, 200,
+              275,
+            ][selected]
+  let locked =
+    (code === 11 && !profile.fest) || (code === 26 && !owned) || ((code === 12 || code === 324) && !owned)
   popup(
     'shop',
     L('Магазин', 'Shop'),
@@ -660,6 +766,9 @@ function openShop() {
       ' / ' +
       items.length +
       '</div>' +
+      (shopTab < 4
+        ? '<button class="jump13" id="firstNew">1.3  •  ' + L('Новинки', 'New items') + '  ❯</button>'
+        : '') +
       (shopTab === 4
         ? '<p style="text-align:center">' +
           (selected
@@ -680,6 +789,11 @@ function openShop() {
       ),
     closeShop,
   )
+  if ($('firstNew'))
+    $('firstNew').onclick = () => {
+      selected = [12, 6, 6, 24][shopTab]
+      openShop()
+    }
   previewHat({ ...profile, [key]: selected })
   $('prev').onclick = () => {
     selected = (selected + items.length - 1) % items.length
@@ -700,7 +814,11 @@ function openShop() {
   $('buy').onclick = () => {
     if (locked) {
       closeShop()
-      eventPage()
+      if (code === 11) eventPage()
+      else {
+        $('news').click()
+        if (code !== 26) $('love13').scrollIntoView({ block: 'start' })
+      }
       return
     }
     if (!owned) {
@@ -1875,7 +1993,11 @@ function effects() {
       let k = f.k,
         col = k === 19 ? [0xff315c, 0x44fcd7, 0xffd716, 0xb865ff][f.variant || 0] : palette[k] || 0xfff9da
       if (f.to) {
-        if (k === 15) {
+        if (k === 35) {
+          ;[0xff373e, 0xffdb14, 0x68ff63, 0x42caff, 0x9341f5].forEach((col, j) =>
+            ray(f.x, f.y + j * 0.063 - 0.12, f.z, f.to[0], f.to[1] + j * 0.063 - 0.12, f.to[2], col, 0.046),
+          )
+        } else if (k === 15) {
           let a = [f.x, f.y, f.z]
           for (let i = 1; i <= 7; i++) {
             let b = f.to.map(
@@ -1893,8 +2015,18 @@ function effects() {
             f.y,
             f.z,
             ...f.to,
-            k === 23 ? 0xc1ff3b : k === 5 ? 0xff1523 : k === 20 ? 0x19dfff : k === 14 ? 0x96472e : 0xffe555,
-            k === 20 ? 0.094 : k === 5 ? 0.026 : 0.014,
+            k >= 24
+              ? col
+              : k === 23
+                ? 0xc1ff3b
+                : k === 5
+                  ? 0xff1523
+                  : k === 20
+                    ? 0x19dfff
+                    : k === 14
+                      ? 0x96472e
+                      : 0xffe555,
+            k >= 24 ? 0.059 : k === 20 ? 0.094 : k === 5 ? 0.026 : 0.014,
           )
         if (!g) {
           pieces.set(id, group(scene))
@@ -1906,7 +2038,17 @@ function effects() {
         g = group(scene)
         pieces.set(id, g)
         if (items === state.shots) {
-          if (k === 13) {
+          if (k === 32) {
+            for (let j = 0; j < 5; j++) {
+              const a = j * 1.257
+              cyl(g, 0xffbe15, 0.107 * cos(a), 0.107 * sin(a), 0, 0.005, 0.108, 0.237, 5).rotation.z =
+                a - 1.57
+            }
+          } else if (k === 26) ball(g, col, 0, 0, 0, 0.196, 0.059, 0.325, 8)
+          else if (k === 27) {
+            ball(g, 0xffb91b, 0, 0, 0, 0.267)
+            ball(g, 0xff3e19, 0, 0, -0.196, 0.212, 0.211, 0.357)
+          } else if (k === 13) {
             ball(g, 0x67c22f, 0, 0, 0, 0.49, 0.5, 0.49)
             for (let i = -1; i <= 1; i++)
               ball(g, 0x256832, 0, i * 0.214, 0, i ? 0.461 : 0.509, 0.049, i ? 0.461 : 0.509)
@@ -1914,7 +2056,7 @@ function effects() {
           else
             ball(
               g,
-              k === 2 ? 0xfff9e6 : k === 33 ? 0xff3237 : col,
+              k === 2 ? 0xfff9e6 : k === 83 ? 0xff3237 : col,
               0,
               0,
               0,
@@ -1953,15 +2095,18 @@ function effects() {
           if (k === 2 || k === 90 || k === 19) beep(k === 90 ? 680 : 132, 0.29, 41, 0.088, 'triangle')
           if (k === 91) beep(1070, 0.31, 2160, 0.13, 'square')
           for (let j = 0; j < 10; j++) {
-            let c = [4, 90, 12].includes(k)
-              ? 0xffffff
-              : k === 19
+            let c =
+              k >= 24 && k <= 35
                 ? col
-                : j % 2
-                  ? 0xffca33
-                  : k === 1
-                    ? 0xff3dff
-                    : 0xff6a00
+                : [4, 90, 12].includes(k)
+                  ? 0xffffff
+                  : k === 19
+                    ? col
+                    : j % 2
+                      ? 0xffca33
+                      : k === 1
+                        ? 0xff3dff
+                        : 0xff6a00
             if (k === 12 || k === 7)
               ball(
                 g,
@@ -1993,7 +2138,8 @@ function effects() {
       if (items === state.fx) {
         let ratio = f.ttl / f.span
         g.scale.setScalar(
-          (1.1 - ratio) * (k === 2 || k === 19 ? 3.46 : k === 90 || k === 12 || k === 7 ? 1.52 : 0.69),
+          (1.1 - ratio) *
+            (f.radius || (k === 2 || k === 19 ? 3.46 : k === 90 || k === 12 || k === 7 ? 1.52 : 0.69)),
         )
         g.rotation.y = time * 2.9
       } else if (items === state.fog) g.scale.setScalar(Math.min(1, f.ttl, 5 * (10.05 - f.ttl)))
@@ -2066,6 +2212,7 @@ function playFrame(dt) {
   }
   if (revision !== state.revision) rebuild()
   updateEvent(p)
+  tourEgg(p)
   const secret =
     (isCity(state.map) && Math.abs(p.x - 16) < 5 && Math.abs(p.z - 16) < 5) ||
     (state.map === 7 && Math.hypot(p.x + 7, p.z + 4.3) < 1.9)
@@ -2343,3 +2490,5 @@ function validInput(id, d, p) {
   }
   return true
 }
+
+if (new URLSearchParams(location.search).get('news') === '1') $('news').click()

@@ -1,3 +1,4 @@
+import { souvenir, costume, footwear, gizmo, object13 } from './expansion.js'
 import { palette } from './data.js'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -110,7 +111,8 @@ export function chicken(parent, hat = 0, scarf = 0, hd = false, skin = {}) {
     ball(f, 0xff9d0b, 0, -0.36, 0.055, 0.185, 0.135, 0.23)
     for (let j of [-1, 0, 1])
       ball(f, 0xffa210, j * 0.119, -0.4, 0.225 - Math.abs(j) * 0.04, 0.094, 0.1, 0.22).rotation.y = j * 0.35
-    if (skin.shoe) {
+    if (skin.shoe >= 6) footwear(f, skin.shoe, i)
+    else if (skin.shoe) {
       let c = [0, 0x2368ee, 0xac5440, 0xfb323e, 0x29c3e9, 0x5ca525][skin.shoe]
       box(f, c, 0, -0.283, 0.122, 0.52, 0.345, 0.706, 0.109)
       box(f, skin.shoe === 3 ? ink : cream, 0, -0.445, 0.13, 0.54, 0.11, 0.73, 0.053)
@@ -126,7 +128,8 @@ export function chicken(parent, hat = 0, scarf = 0, hd = false, skin = {}) {
     oval(0xfaf2d7, i * 0.22, 1.33, -0.77, 0.17, 0.48, 0.175, -i * 0.45).rotation.x = -0.8
   oval(fur, 0, 1.03, -0.06, 0.806, 0.785, 0.83)
   oval(cream, 0, 1.02, 0.37, 0.605, 0.621, 0.46)
-  if (skin.suit) {
+  if (skin.suit >= 6) costume(body, skin.suit)
+  else if (skin.suit) {
     let c = [0, 0x198dd9, red, 0x364479, 0xffbf14, 0x9a3ee2][skin.suit]
     oval(c, 0, 0.947, -0.033, 0.868, 0.721, 0.91)
     for (let j of [-1, 1]) oval(c, j * 0.775, 1.12, -0.01, 0.207, 0.324, 0.366)
@@ -164,8 +167,9 @@ export function chicken(parent, hat = 0, scarf = 0, hd = false, skin = {}) {
   oval(0xe82035, 0, 1.782, 0.818, 0.137, 0.193, 0.094, 0.22)
   oval(0xd96202, 0, 1.961, 0.862, 0.22, 0.115, 0.22)
   oval(sun, 0, 2.045, 0.866, 0.268, 0.124, 0.285)
-  for (let i = -1; i <= 1; i++)
-    oval(red, 0, 2.92 - (i ? 0.105 : 0), i * 0.302, 0.164, 0.366, 0.237).rotation.x = -0.36
+  if (hat < 12)
+    for (let i = -1; i <= 1; i++)
+      oval(red, 0, 2.92 - (i ? 0.105 : 0), i * 0.302, 0.164, 0.366, 0.237).rotation.x = -0.36
   oval(fur, 0.793, 1.066, 0.2, 0.26, 0.38, 0.43, -0.29).rotation.x = -0.3
   for (let j = 0; j < 3; j++)
     oval(cream, 0.846, 0.895 + j * 0.063, 0.29 - j * 0.18, 0.18, 0.245, 0.125, 0.25)
@@ -231,6 +235,7 @@ export function chicken(parent, hat = 0, scarf = 0, hd = false, skin = {}) {
     cyl(body, hat === 8 ? red : 0xdef2ff, 0, 2.856, 0, 0.624, 0.624, 0.166, 24)
     if (hat === 10) for (let i of [-1, 0, 1]) oval(cream, i * 0.374, 3.214, 0, 0.434, 0.278, 0.602)
   }
+  if (hat >= 12) souvenir(body, hat)
   body.remove(gun)
   bake(body)
   body.add(gun)
@@ -695,7 +700,8 @@ export function prop(root, b, map) {
     C = (...a) => cyl(g, ...a),
     wood = 0xb96131,
     warm = 0xffb954
-  if (i === undefined) {
+  if (i >= 28) object13(g, i)
+  else if (i === undefined) {
     for (let y = 0; y < b.h; y += 2) {
       if (map === 1) {
         B(0x5fc5ef, 0, y + 0.947, 0, 1.97, 1.875, 1.97, 0.087)
@@ -862,7 +868,8 @@ export function gear(m, k) {
       o.rotation.x = pi / 2
       return o
     }
-  if (k >= 21) {
+  if (k >= 24) gizmo(g, k, c)
+  else if (k >= 21) {
     O(ink, 0, 0, 0.27, 0.36, 0.33, 0.57)
     R(c, 0, 0, 0.79, 0.33, 0.41)
     if (k === 21)

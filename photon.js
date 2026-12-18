@@ -2,7 +2,7 @@ import Photon from 'photon-realtime'
 export const appId = typeof __PB_PHOTON_ID__ === 'string' ? __PB_PHOTON_ID__ : ''
 const LB = Photon.LoadBalancing.LoadBalancingClient
 export function photonSocket(region) {
-  let client = new LB(Photon.ConnectionProtocol.Wss, appId, 'perobah-1.2')
+  let client = new LB(Photon.ConnectionProtocol.Wss, appId, 'perobah-1.3')
   let code,
     host,
     master,
@@ -88,7 +88,7 @@ export function photonSocket(region) {
     if (closed || denied.has(nr) || typeof payload !== 'string') return
     try {
       if (event === 15 && payload.length < 30000) deliver('chat', String(nr), JSON.parse(payload).d)
-      if (host && event === 11 && payload.length < 512) deliver('join', String(nr), JSON.parse(payload))
+      if (host && event === 11 && payload.length < 1600) deliver('join', String(nr), JSON.parse(payload))
       if (host && event === 13 && payload.length < 1024) deliver('key', String(nr), JSON.parse(payload).d)
       if (!host && nr === master && event === 12) sock.onmessage?.({ data: payload })
       if (!host && nr === master && event === 14) deliver('kicked', '', null)

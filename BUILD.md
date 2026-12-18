@@ -1,4 +1,4 @@
-# Сборка ПероБах! 1.2
+# Сборка ПероБах! 1.3
 
 ## Веб-клиент
 
@@ -17,7 +17,7 @@
 
 ## iOS 16+ на ARM64
 
-После сборки клиента на Mac с Xcode и установленным SDK iPhoneOS выполни `bash ios/build.sh`. Получится build/ios/Perobah-1.2-iOS-unsigned.ipa. В GitHub Actions выбери Perobah iOS, затем Run workflow. После успешного запуска скачай артефакт Perobah-iOS-unsigned.
+После сборки клиента на Mac с Xcode и установленным SDK iPhoneOS выполни `bash ios/build.sh`. Получится build/ios/Perobah-1.3-iOS-unsigned.ipa. В GitHub Actions выбери Perobah iOS, затем Run workflow. После успешного запуска скачай артефакт Perobah-iOS-unsigned.
 
 Архив содержит приложение для устройства, а не для симулятора. Для установки нужны сертификат Apple, разрешённый Bundle ID и соответствующий provisioning profile. Для подписанной сборки можно создать в Xcode проект iOS App на Objective-C с UIKit. Выбери свою Team и автоматическую подпись. Замени шаблон точки входа и делегата на ios/main.m, отключи конфигурацию сцен и основной storyboard, добавь WebKit и включи assets/index.html в Copy Bundle Resources. Перенеси параметры ориентации, локальной сети и микрофона из ios/info.py, настрой AppIcon, выбери своё устройство и запусти Product → Run. В репозитории нет профиля и сертификата. Публикация в App Store требует отдельной подготовки.
 
@@ -40,3 +40,13 @@
 ## Зависимости
 
 В HTML встраиваются тексты лицензий Three.js и шрифтов Russo One и Montserrat. Сервер использует Gorilla WebSocket, см. WebSocket-LICENSE.txt. Для сетевых комнат доступен [Photon Realtime](https://www.photonengine.com/terms) версии 4.4.0. При входе Google в браузере загружаются модули Firebase с gstatic.com.
+
+
+## Публикация на GitHub Pages
+
+В корне репозитория лежат главная страница index.html, ресурсы site/ и автономная игра play.html. После правок клиента собери публичную версию без локальных параметров.
+
+    env -u PB_CONFIG -u PB_FIREBASE_KEY -u PB_FIREBASE_PROJECT -u PB_FIREBASE_APP -u PB_PHOTON_ID npm run build
+    cp assets/index.html play.html
+
+Проверяй переходы с главной страницы через HTTP, например через `python3 -m http.server 8080 --bind 127.0.0.1` из корня. Значение `?map=10` выбирает Остров сокровищ, а `?news=1` открывает новости. В публичную ветку загружай только сборки без настроек своего проекта.

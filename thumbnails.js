@@ -8,14 +8,14 @@ scene.add(sun, new T.HemisphereLight(0xfffeff, 0xd3cafa, 2))
 renderer.setSize(144, 96)
 camera.position.z = 10
 const thumbs = []
-for (let j = 0; j < 52; j++) {
+for (let j = 0; j < 88; j++) {
   let parent = group(scene),
     f = group(parent)
-  if (j < 24) gear({ gun: f }, j)
-  else prop(f, { x: 0, z: 0, item: j - 24 }, 1)
-  f.rotation.y = j < 24 ? 1.12 : -0.61
+  if (j < 36) gear({ gun: f }, j)
+  else prop(f, { x: 0, z: 0, item: j - 36 }, 1)
+  f.rotation.y = j < 36 ? 1.12 : -0.61
   f.rotation.x = 0.32
-  if (j < 24) f.rotation.z = 0.24
+  if (j < 36) f.rotation.z = 0.24
   f.updateMatrixWorld(true)
   const bounds = new T.Box3().setFromObject(f, true)
   let center = bounds.getCenter(new T.Vector3()),
@@ -32,9 +32,9 @@ import { setupScene } from './art.js'
 import { layout } from './game.js'
 import { city, isCity } from './district.js'
 const lens = new T.PerspectiveCamera(54, 1.85, 0.1, 142)
-renderer.setSize(370, 200)
+renderer.setSize(592, 320)
 const cards = []
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i < 15; i++) {
   const stage = i >= 7 ? districtScene(i) : isCity(i) ? city(T, i, false) : setupScene(false, true, i)
   for (let b of layout(i)) prop(stage, b, i)
   stage.userData.follow?.({ x: 0, z: 0 })
@@ -49,6 +49,11 @@ for (let i = 0; i < 10; i++) {
     [15, 11, 22, 0, 3, 0],
     [-13, 9, 16, 1, 3, 0],
     [12, 8, 16, 0, 4, 0],
+    [15, 8, 18, 0, 3, 0],
+    [-13, 7, 17, 1, 3, 0],
+    [6, 5.8, 17, 0, 3, 0],
+    [-14, 8, 17, 1, 3, 0],
+    [10, 7, 17, -1, 4, 0],
   ][i]
   lens.position.set(...shot.slice(0, 3))
   lens.lookAt(...shot.slice(3))

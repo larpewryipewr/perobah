@@ -7,6 +7,9 @@ const define = Object.fromEntries(
     JSON.stringify(process.env[k] || conf[k] || ''),
   ]),
 )
+define.__PB_PHOTO__ = JSON.stringify(
+  'data:image/jpeg;base64,' + fs.readFileSync('site/first.jpg').toString('base64'),
+)
 let font = ''
 for (let [name, id, w] of [
   ['Head', 'russo-one', 400],

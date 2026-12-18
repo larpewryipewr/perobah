@@ -1,5 +1,5 @@
 import { plan } from './places.js'
-import { capacity } from './data.js'
+import { capacity, hatsList, suits, boots } from './data.js'
 import { isCity, dimension, collideCity, nearby } from './district.js'
 import { size } from './data.js'
 const { hypot, abs, min, max, sin, cos, random, PI } = Math
@@ -189,9 +189,9 @@ export function addPlayer(s, id, name, hat, bot = false, skin = {}) {
         .replace(/[^a-zа-я0-9ё_ -]/gi, '')
         .trim()
         .slice(0, 12) || 'Гость',
-    hat: Number.isInteger(hat) && hat >= 0 && hat < 12 ? hat : 0,
-    suit: Number.isInteger(skin.suit) ? clamp(skin.suit, 0, 5) : 0,
-    shoe: Number.isInteger(skin.shoe) ? clamp(skin.shoe, 0, 5) : 0,
+    hat: Number.isInteger(hat) && hat >= 0 && hat < hatsList().length ? hat : 0,
+    suit: Number.isInteger(skin.suit) ? clamp(skin.suit, 0, suits().length - 1) : 0,
+    shoe: Number.isInteger(skin.shoe) ? clamp(skin.shoe, 0, boots().length - 1) : 0,
     team: s.teams
       ? s.players.filter((o) => o.team === 1).length <= s.players.filter((o) => o.team === 2).length
         ? 1
@@ -346,7 +346,8 @@ function hurt(s, q, b, d) {
 }
 const cooldown = [
   0.165, 0.46, 1.36, 10, 0.093, 0.076, 0.52, 0.73, 0.147, 1.58, 1.22, 0.065, 0.09, 1, 0.76, 0.53, 0.2, 0.39,
-  2.8, 1.38, 0.54, 0.44, 0.63, 0.85,
+  2.8, 1.38, 0.54, 0.44, 0.63, 0.85, 0.226, 0.59, 0.63, 0.94, 1.17, 0.306, 1.08, 1.37, 1.61, 1.73, 0.107,
+  0.678,
 ]
 const enemy = (p, q) => p !== q && q.hp > 0 && (!p.team || p.team !== q.team)
 function fx(s, k, o, t = 0.21, extra = {}) {
@@ -397,7 +398,7 @@ export function trace(s, p, k, a, v, len) {
       hits.push({ q, t, head: h > 1.17 })
   }
   hits.sort((a, b) => a.t - b.t)
-  if (k !== 20 && hits.length) {
+  if (k !== 20 && k !== 35 && hits.length) {
     hits.length = 1
     end = hits[0].t
   }
@@ -431,6 +432,65 @@ function fire(s, p, k) {
       p.loading = k
       p.reload = k === 6 ? 1.6 : 1.22
     }
+  }
+  if (k >= 24) {
+    const projectile = (angle, tilt, speed, gravity, life = 1.5) =>
+      shoot(s, p, k, a + angle, v + tilt, speed, gravity, life)
+    if (k === 24) projectile(0, -0.055, 24, 3)
+    if (k === 25) projectile(0, -0.11, 18, 4, 2)
+    if (k === 26) for (let i = -2; i <= 2; i++) projectile(0.127 * i, -0.041 + 0.01 * Math.abs(i), 21, 1)
+    if (k === 27) projectile(0, -0.21, 16, 8, 2.4)
+    if (k === 34) projectile(0, -0.025, 29, 1, 1.22)
+    if (k === 28 || k === 31 || k === 33) {
+      const radius = k === 31 ? 6.6 : k === 28 ? 7.2 : 3.7
+      if (k === 33) p.vy = 13
+      if (k === 28) push(p, a + PI, 4.7, 2.16)
+      for (const q of s.players) {
+        if (!enemy(p, q) || q.shield || dist(p, q) > radius || !sight(p, q, s)) continue
+        const angle = Math.atan2(q.x - p.x, p.z - q.z)
+        if (k === 28 && cos(angle - a) < 0.68) continue
+        hurt(s, q, { id: p.id, k }, k === 33 ? 38 : k === 28 ? 16 : 21)
+        push(q, angle, k === 28 ? 26 : 9, k === 33 ? 11 : 4.7)
+        line(s, p, { ...q, y: q.y + 1 }, k, 0.19)
+      }
+      fx(s, k, { x: p.x, y: p.y + 0.5, z: p.z }, 0.4, { radius })
+    }
+    if (k === 29 || k === 30 || k === 35) {
+      for (const offset of k === 29 ? [-0.041, 0.041] : [0]) {
+        const r = trace(s, p, k, a + offset, v, k === 30 ? 15 : 32)
+        line(s, p, r, k, k === 30 ? 0.32 : 0.173)
+        for (const { q } of r.hits) {
+          hurt(s, q, { id: p.id, k }, k === 30 ? 17 : k === 35 ? 39 : 13)
+          if (k === 30 && !q.shield) push(q, a + PI, 16, 3.8)
+        }
+      }
+    }
+    if (k === 32) {
+      const r = trace(s, p, k, a, v, 14)
+      for (let j = 0; j < 5; j++) {
+        const angle = j * PI * 0.5,
+          d = j === 4 ? 0 : 1.75
+        const x = r.x + sin(angle) * d,
+          z = r.z + cos(angle) * d
+        if (abs(x) >= s.edge || abs(z) >= s.edge) continue
+        const y = min(7, max(2.4, r.y + 4)) + j * 0.39
+        s.shots.push({
+          x,
+          y,
+          z,
+          vx: 0,
+          vy: -5,
+          vz: 0,
+          k,
+          id: p.id,
+          gravity: 14,
+          variant: j,
+          ttl: 1.9,
+          n: ++s.seq,
+        })
+      }
+    }
+    return
   }
   if (k === 21) {
     for (let i of [-1, 0, 1]) shoot(s, p, k, a + 0.125 * i, v - 0.04, 19, 1, 1.5)
@@ -595,6 +655,32 @@ function projectiles(s, dt) {
       next.push(b)
       continue
     }
+    if (b.k >= 24 && b.k <= 35) {
+      if (!q && b.k === 27 && b.y <= 0.1 && b.variant === 0 && b.ttl > 0) {
+        b.y = 0.12
+        b.vy = 4.8
+        b.variant++
+        next.push(b)
+        continue
+      }
+      if (b.k === 27 || b.k === 32) {
+        const radius = b.k === 27 ? 3.5 : 2.4
+        for (const target of s.players) {
+          const d = hypot(target.y + 0.84 - b.y, dist(target, b))
+          if (target === q || d < radius)
+            hurt(s, target, b, Math.round((b.k === 27 ? 62 : 32) * (target === q ? 1 : 1 - d / radius)))
+        }
+        fx(s, b.k, b, 0.302, { radius })
+      } else {
+        if (q && !q.shield) {
+          hurt(s, q, b, { 24: 18, 25: 27, 26: 14, 34: 11 }[b.k])
+          if (b.k === 25) q.chill = 2.4
+          if (b.k === 24) push(q, Math.atan2(b.vx, -b.vz), 7, 3)
+        }
+        fx(s, b.k, b, 0.24)
+      }
+      continue
+    }
     if (!q && b.k === 22 && b.y <= 0.1 && b.ttl > 0 && b.variant < 2) {
       b.y = 0.13
       b.vy = 4.8
@@ -612,13 +698,13 @@ function projectiles(s, dt) {
     } else if (b.k === 3) s.fog.push({ x: b.x, z: b.z, y: 1.28, ttl: 10, n: ++s.seq })
     else {
       if (q)
-        hurt(s, q, b, b.id[0] === '@' ? 13 : { 0: 28, 1: 53, 4: 17, 13: 48, 21: 15, 22: 38, 33: 15 }[b.k])
+        hurt(s, q, b, b.id[0] === '@' ? 13 : { 0: 28, 1: 53, 4: 17, 13: 48, 21: 15, 22: 38, 83: 15 }[b.k])
       if (b.k === 13)
         for (let j = 0; j < 5; j++)
           next.push({
             ...b,
             y: max(b.y, 0.3),
-            k: 33,
+            k: 83,
             n: ++s.seq,
             vx: sin((j * 2 * PI) / 5) * 12,
             vz: cos((j * 2 * PI) / 5) * 12,

@@ -102,7 +102,7 @@ func play(w http.ResponseWriter, r *http.Request) {
 	ws.SetPongHandler(func(string) error { return renew() })
 	ws.SetReadDeadline(time.Now().Add(8 * time.Second))
 	var m message
-	if ws.ReadJSON(&m) != nil || m.Type != "join" || len(m.Data) > 512 {
+	if ws.ReadJSON(&m) != nil || m.Type != "join" || len(m.Data) > 1600 {
 		return
 	}
 	renew()

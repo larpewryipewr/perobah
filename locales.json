@@ -639,33 +639,9 @@
     "Usa HTTPS o localhost y permite el micrófono",
     "HTTPS oder localhost verwenden und Mikrofon erlauben"
   ],
-  "Farm|Snow village|Moon base|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Beacon Harbor|Neon Park": [
-    "Granja|Pueblo nevado|Base lunar|Cañón|Metrópolis 1024×1024|Metrópolis 2048×2048|Metrópolis 4096×4096|v1xelHouse|Puerto del Faro|Parque Neón",
-    "Bauernhof|Schneedorf|Mondbasis|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Leuchthafen|Neonpark"
-  ],
   "Free for all|Blue vs Red|Sandbox|Duel 1v1|RP • City": [
     "Todos contra todos|Azul contra rojo|Creativo|Duelo 1×1|RP • Ciudad",
     "Jeder gegen jeden|Blau gegen Rot|Sandkasten|Duell 1×1|RP • Stadt"
-  ],
-  "Blaster|Plasma|Egg launcher|Smoke bomb|Feather pillow|Kitty laser|Banana gun|Vacuum|Chicken AK|Double pop|Eagle eye|Minigun|Freezer|Melon launcher|Grappler|Tesla hen|Squeaky hen|Frying pan|Bounce trap|Fireworks|Railgun|Bubble Trio|Bouncy Ball|Nectar Beam": [
-    "Bláster|Plasma|Lanzahuevos|Humo|Almohada|Láser gatuno|Plátano|Aspiradora|AK gallina|Doble pop|Ojo de águila|Minigun|Congelador|Sandía|Gancho|Gallina Tesla|Pollo de goma|Sartén|Trampolín|Fuegos|Riel|Burbujas|Pelota|Rayo de néctar",
-    "Blaster|Plasma|Eierwerfer|Nebel|Federkissen|Katzenlaser|Banane|Staubsauger|Huhn-AK|Doppelknall|Adlerauge|Minigun|Frost|Melone|Greifer|Tesla-Huhn|Quietschehuhn|Pfanne|Sprungfalle|Feuerwerk|Railgun|Seifenblasen|Flummi|Nektarstrahl"
-  ],
-  "Plank|Wall|TV|Table|Chair|Sofa|Bed|Cabinet|Crate|Barrel|Fence|Lamp|Fir tree|Snowman|Present|Trampoline|Bench|Column|Cactus|Arcade|Aquarium|Piano|Armchair|Fountain|Bookshelf|Mailbox|Donut stand|Cone": [
-    "Tabla|Pared|TV|Mesa|Silla|Sofá|Cama|Armario|Caja|Barril|Valla|Farola|Abeto|Muñeco|Regalo|Trampolín|Banco|Columna|Cactus|Arcade|Acuario|Piano|Sillón|Fuente|Librero|Buzón|Rosquillas|Cono",
-    "Brett|Wand|TV|Tisch|Stuhl|Sofa|Bett|Schrank|Kiste|Fass|Zaun|Laterne|Tanne|Schneemann|Geschenk|Trampolin|Bank|Säule|Kaktus|Spielautomat|Aquarium|Klavier|Sessel|Brunnen|Bücherregal|Briefkasten|Donuts|Kegel"
-  ],
-  "No hat|Cap|Cowboy|Pilot|Crown|Samurai|Santa|Fur hat|Top hat|Cat|Chef|Elf": [
-    "Sin gorro|Gorra|Vaquero|Piloto|Corona|Samurái|Santa|Gorro ruso|Sombrero|Gato|Chef|Duende",
-    "Ohne Hut|Kappe|Cowboy|Pilot|Krone|Samurai|Nikolaus|Pelzmütze|Zylinder|Katze|Koch|Elf"
-  ],
-  "Classic|Polar|Santa|Astronaut|Bee|Ghost": [
-    "Clásico|Polar|Santa|Astronauta|Abeja|Fantasma",
-    "Klassisch|Polar|Nikolaus|Astronaut|Biene|Geist"
-  ],
-  "Bare feet|Sneakers|Felt boots|Boots|Skates|Dragon feet": [
-    "Sin zapatos|Zapatillas|Botas|Botines|Patines|Dragón",
-    "Barfuß|Sneaker|Filzstiefel|Stiefel|Schlittschuhe|Drachenfüße"
   ],
   "Resident|Builder|Courier|Doctor|Mayor|Reporter": [
     "Vecino|Constructor|Repartidor|Médico|Alcalde|Reportero",
@@ -710,5 +686,89 @@
   "Unavailable": [
     "No disponible",
     "Nicht verfügbar"
+  ],
+  "Farm|Snow village|Moon base|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Beacon Harbor|Neon Park|Treasure Island|Candy Bay|Cherry Garden|Magma Crater|Sky Harbor": [
+    "Granja|Pueblo nevado|Base lunar|Cañón|Metrópolis 1024×1024|Metrópolis 2048×2048|Metrópolis 4096×4096|v1xelHouse|Puerto del Faro|Parque Neón|Isla del tesoro|Bahía de caramelo|Jardín de cerezos|Cráter de magma|Puerto celeste",
+    "Bauernhof|Schneedorf|Mondbasis|Canyon|Metro 1024×1024|Metro 2048×2048|Metro 4096×4096|v1xelHouse|Leuchthafen|Neonpark|Schatzinsel|Zuckerbucht|Kirschgarten|Magmakrater|Wolkenhafen"
+  ],
+  "No hat|Cap|Cowboy|Pilot|Crown|Samurai|Santa|Fur hat|Top hat|Cat|Chef|Elf|Captain|Donut|Fox ears|Volcano|Aviator|Crab|Wizard|Panda|Dinosaur|Alien|DJ|Sunflower|Mushroom|Pearl|Golden Egg": [
+    "Sin gorro|Gorra|Vaquero|Piloto|Corona|Samurái|Santa|Gorro ruso|Sombrero|Gato|Chef|Duende|Capitán|Dona|Orejas de zorro|Volcán|Aviador|Cangrejo|Mago|Panda|Dinosaurio|Alien|DJ|Girasol|Seta|Perla|Huevo de oro",
+    "Ohne Hut|Kappe|Cowboy|Pilot|Krone|Samurai|Nikolaus|Pelzmütze|Zylinder|Katze|Koch|Elf|Kapitän|Donut|Fuchsohren|Vulkan|Flieger|Krabbe|Zauberer|Panda|Dino|Alien|DJ|Sonnenblume|Pilz|Perle|Goldenes Ei"
+  ],
+  "Classic|Polar|Santa|Astronaut|Bee|Ghost|Sailor|Marshmallow|Kimono|Magma|Pilot|Diver|Sorcerer|Bamboo|Dragon|Cyberpunk|Disco|Gardener|Toadstool|Mermaid|Champion": [
+    "Clásico|Polar|Santa|Astronauta|Abeja|Fantasma|Marinero|Nube|Kimono|Magma|Piloto|Buzo|Hechicero|Bambú|Dragón|Ciberpunk|Disco|Jardinero|Amanita|Sirena|Campeón",
+    "Klassisch|Polar|Nikolaus|Astronaut|Biene|Geist|Matrose|Marshmallow|Kimono|Magma|Pilot|Taucher|Magier|Bambus|Drache|Cyberpunk|Disco|Gärtner|Fliegenpilz|Meerjungfrau|Champion"
+  ],
+  "Bare feet|Sneakers|Felt boots|Boots|Skates|Dragon feet|Flippers|Roller skates|Sandals|Lava boots|Jet boots|Bunnies|Gold sneakers": [
+    "Sin zapatos|Zapatillas|Botas|Botines|Patines|Dragón|Aletas|Patines|Sandalias|Botas de lava|Botas a reacción|Conejos|Zapatillas doradas",
+    "Barfuß|Sneaker|Filzstiefel|Stiefel|Schlittschuhe|Drachenfüße|Flossen|Rollschuhe|Sandalen|Lavastiefel|Jetstiefel|Häschen|Goldschuhe"
+  ],
+  "Blaster|Plasma|Egg launcher|Smoke bomb|Feather pillow|Kitty laser|Banana gun|Vacuum|Chicken AK|Double pop|Eagle eye|Minigun|Freezer|Melon launcher|Grappler|Tesla hen|Squeaky hen|Frying pan|Bounce trap|Fireworks|Railgun|Bubble Trio|Bouncy Ball|Nectar Beam|Splash|Candy Pop|Sakura|Firebird|Airburst|Twin Pixel|Yo-yo|Sonar|Meteor shower|Hop Pop|Pea Popper|Rainbow": [
+    "Bláster|Plasma|Lanzahuevos|Humo|Almohada|Láser gatuno|Plátano|Aspiradora|AK gallina|Doble pop|Ojo de águila|Minigun|Congelador|Sandía|Gancho|Gallina Tesla|Pollo de goma|Sartén|Trampolín|Fuegos|Riel|Burbujas|Pelota|Rayo de néctar|Chapuzón|Caramelo|Sakura|Ave de fuego|Ráfaga|Píxel doble|Yo-yo|Sonar|Meteoros|Salto|Guisantes|Arcoíris",
+    "Blaster|Plasma|Eierwerfer|Nebel|Federkissen|Katzenlaser|Banane|Staubsauger|Huhn-AK|Doppelknall|Adlerauge|Minigun|Frost|Melone|Greifer|Tesla-Huhn|Quietschehuhn|Pfanne|Sprungfalle|Feuerwerk|Railgun|Seifenblasen|Flummi|Nektarstrahl|Platsch|Bonbon|Sakura|Feuervogel|Luftstoß|Doppelpixel|Jo-Jo|Sonar|Sternenregen|Hüpfer|Erbsenblitz|Regenbogen"
+  ],
+  "Plank|Wall|TV|Table|Chair|Sofa|Bed|Cabinet|Crate|Barrel|Fence|Lamp|Fir tree|Snowman|Present|Trampoline|Bench|Column|Cactus|Arcade|Aquarium|Piano|Armchair|Fountain|Bookshelf|Mailbox|Donut stand|Cone|Palm tree|Treasure chest|Parasol|Sun lounger|Lifebuoy|Lollipop|Cake|Ice cream|Chocolate|Cotton candy|Cherry tree|Stone lantern|Gate|Bamboo|Pond|Crystal|Forge|Campfire|Totem|Windmill|Propeller|Robot|Cloud|Rocket": [
+    "Tabla|Pared|TV|Mesa|Silla|Sofá|Cama|Armario|Caja|Barril|Valla|Farola|Abeto|Muñeco|Regalo|Trampolín|Banco|Columna|Cactus|Arcade|Acuario|Piano|Sillón|Fuente|Librero|Buzón|Rosquillas|Cono|Palmera|Cofre|Sombrilla|Tumbona|Salvavidas|Piruleta|Pastel|Helado|Chocolate|Algodón de azúcar|Cerezo|Farol|Portal|Bambú|Estanque|Cristal|Forja|Hoguera|Tótem|Molino|Hélice|Robot|Nube|Cohete",
+    "Brett|Wand|TV|Tisch|Stuhl|Sofa|Bett|Schrank|Kiste|Fass|Zaun|Laterne|Tanne|Schneemann|Geschenk|Trampolin|Bank|Säule|Kaktus|Spielautomat|Aquarium|Klavier|Sessel|Brunnen|Bücherregal|Briefkasten|Donuts|Kegel|Palme|Schatztruhe|Sonnenschirm|Liege|Rettungsring|Lutscher|Torte|Eis|Schokolade|Zuckerwatte|Kirschbaum|Steinlaterne|Tor|Bambus|Teich|Kristall|Schmiede|Lagerfeuer|Totem|Windmühle|Propeller|Roboter|Wolke|Rakete"
+  ],
+  "New horizons": [
+    "Nuevos horizontes",
+    "Neue Horizonte"
+  ],
+  "Perobah! 1.3 • World tour": [
+    "¡Perobah! 1.3 • Vuelta al mundo",
+    "Perobah! 1.3 • Weltreise"
+  ],
+  "1.3 • What’s new?": [
+    "1.3 • Novedades",
+    "1.3 • Was ist neu?"
+  ],
+  "Thanks for 20 likes!": [
+    "¡Gracias por 20 me gusta!",
+    "Danke für 20 Likes!"
+  ],
+  "Take a trip across five islands. Try 12 new blasters, 15 outfits, 15 hats, 7 pairs of shoes and 24 building objects.": [
+    "Explora cinco islas. Prueba 12 armas, 15 trajes, 15 sombreros, 7 pares de zapatos y 24 objetos nuevos.",
+    "Entdecke fünf Inseln, 12 Blaster, 15 Outfits, 15 Hüte, 7 Paar Schuhe und 24 Bauobjekte."
+  ],
+  "Find a golden egg on each new map to unlock the Golden Egg hat.": [
+    "Encuentra un huevo dorado en cada mapa nuevo para ganar el sombrero de oro.",
+    "Finde auf jeder neuen Karte ein goldenes Ei für den Goldhut."
+  ],
+  "Golden eggs": [
+    "Huevos dorados",
+    "Goldene Eier"
+  ],
+  "Golden Egg unlocked!": [
+    "¡Huevo de oro desbloqueado!",
+    "Goldenes Ei freigeschaltet!"
+  ],
+  "Your support on EasyCode Lab gave us a reason to celebrate. Enjoy a captain’s hat and the Splash blaster!": [
+    "¡Gracias por apoyar el juego en EasyCode Lab! Te regalamos un gorro de capitán y Chapuzón.",
+    "Danke für die Unterstützung auf EasyCode Lab! Hier sind eine Kapitänsmütze und der Platsch-Blaster."
+  ],
+  "Claim gift": [
+    "Recoger regalo",
+    "Geschenk abholen"
+  ],
+  "New items": [
+    "Novedades",
+    "Neuheiten"
+  ],
+  "Visit EasyCode Lab": [
+    "Abrir EasyCode Lab",
+    "Zu EasyCode Lab"
+  ],
+  "Map gallery": [
+    "Galería de mapas",
+    "Kartengalerie"
+  ],
+  "View photo": [
+    "Ver foto",
+    "Foto ansehen"
+  ],
+  "World tour": [
+    "Vuelta al mundo",
+    "Weltreise"
   ]
 }

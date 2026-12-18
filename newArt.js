@@ -1,6 +1,8 @@
+import { tourScene } from './tour.js'
 import { T, box, cyl, ball, bake, group } from './art.js'
 import { plan } from './places.js'
 export function districtScene(map) {
+  if (map >= 10) return tourScene(map)
   const home = map === 7,
     sea = map === 8,
     night = map === 9

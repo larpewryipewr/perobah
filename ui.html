@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><link rel="icon" href="data:,"><title>ПероБах! 1.2 • Новые горизонты</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><link rel="icon" href="data:,"><title>ПероБах! 1.3 • Большое путешествие</title>
 <style>
 FONTS
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}
@@ -213,10 +213,26 @@ b,.gold{color:var(--yellow);font-weight:400}
 #veil.builder #dialog .tiles button{font-size:.73em;min-height:4.85em}
 @media(pointer:coarse){#refill{left:auto;right:4%;bottom:54%;font-size:.68em}}
 @media(max-aspect-ratio:3/2){#atlas{grid-template-columns:repeat(3,1fr)}}
+#veil.news #dialog{width:min(94vw,42em);max-height:92%;display:grid;grid-template-columns:1fr 1fr;gap:.44em .82em;align-items:start}
+#veil.news h2,#veil.news #toEvent{grid-column:span 2}
+#veil.news article{font-size:.89em}
+#veil.news .shot13{position:relative;width:100%;display:block;padding:0;margin:.73em 0;touch-action:pan-y}
+.shot13 img{width:100%;display:block;border-radius:.64em;pointer-events:none}
+.shot13 span{position:absolute;right:.4em;bottom:.4em;background:#ec2660;border:.13em solid white;border-radius:1em;padding:.2em .56em}
+.strip13{display:flex;gap:.22em;margin:.73em auto}
+.strip13 img{width:19%;object-fit:cover;height:5.2em;border-radius:.4em}
+.labLink,.jump13{display:block;color:#66e8ff;font-size:.95em;text-align:center;padding:.5em 0;text-decoration:none;margin:.4em auto 0}
+#veil.picture #dialog{width:min(82vw,41em);padding:1em}
+#veil.picture img{max-height:70vh;object-fit:contain}
+.social .easy13{background:#713dde}
+#atlas{grid-template-columns:repeat(5,minmax(0,1fr))}
+#atlas span{font-size:.73em}
+#dialog .tiles button,#atlas button,#atlas img,#dialog .tiles img{touch-action:pan-y}
+@media(max-aspect-ratio:3/2){#atlas{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head>
 <body>
 <canvas id="world"></canvas>
-<main id="menu"><span style="position:absolute;bottom:2.5%;right:2%;color:white;font-size:.73em;padding:.35em .62em;background:#183353c4;border-radius:.54em">v1.2</span>
+<main id="menu"><span style="position:absolute;bottom:2.5%;right:2%;color:white;font-size:.73em;padding:.35em .62em;background:#183353c4;border-radius:.54em">v1.3</span>
 <svg id="logo" viewBox="0 0 600 145">
 <defs>
 <linearGradient id="y" x2="0" y2="1"><stop stop-color="#fff576"/><stop offset="1" stop-color="#ffb000"/></linearGradient>
@@ -227,7 +243,7 @@ b,.gold{color:var(--yellow);font-weight:400}
 <use href="#word" stroke="#101c38" stroke-width="21" y="11"/><use href="#word" stroke="#122543" stroke-width="21"/><use href="#word" fill="#76a5ca" y="5"/>
 <g font-size="108" font-family="Head" letter-spacing="-4" transform="translate(24 114) skewX(-9)"><text fill="url(#w)" textLength="307" lengthAdjust="spacingAndGlyphs">ПЕРО</text><text fill="url(#y)" x="303" textLength="249" lengthAdjust="spacingAndGlyphs">БАХ!</text></g>
 </svg>
-<aside id="profileBar"><button id="rename" class="navy"><span id="lvl"></span><span id="nick"></span><svg viewBox="0 0 24 24" fill="#71defe"><path d="M3 16v5h5L20 9l-5-5zM17 2l5 5 1-1q1-1 0-2l-3-3q-1-1-2 0z"/></svg><span class="bar"><i id="xp"></i></span></button><div><button id="user" class="navy"></button><button id="bg" class="navy"></button></div><div class="social"><a class="navy" href="https://github.com/larpewryipewr/perobah" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="navy tg" href="https://t.me/v1xe1" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></aside><div id="tools"><button id="news" class="navy"></button><button id="coins" class="navy"></button><button id="lang" class="navy square">RU</button><button aria-label="Звук" id="sound" class="square navy"></button><button aria-label="Полный экран" id="full" class="square navy" data-icon="full"></button><button class="square navy" id="help" aria-label="Помощь" data-icon="help"></button></div>
+<aside id="profileBar"><button id="rename" class="navy"><span id="lvl"></span><span id="nick"></span><svg viewBox="0 0 24 24" fill="#71defe"><path d="M3 16v5h5L20 9l-5-5zM17 2l5 5 1-1q1-1 0-2l-3-3q-1-1-2 0z"/></svg><span class="bar"><i id="xp"></i></span></button><div><button id="user" class="navy"></button><button id="bg" class="navy"></button></div><div class="social"><a class="navy" href="https://github.com/larpewryipewr/perobah" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="navy tg" href="https://t.me/v1xe1" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div><div class="social"><a class="navy easy13" href="https://easycode-lab.ru/projects/easycode44712237" target="_blank" rel="noopener noreferrer">EasyCode Lab ↗</a></div></aside><div id="tools"><button id="news" class="navy"></button><button id="coins" class="navy"></button><button id="lang" class="navy square">RU</button><button aria-label="Звук" id="sound" class="square navy"></button><button aria-label="Полный экран" id="full" class="square navy" data-icon="full"></button><button class="square navy" id="help" aria-label="Помощь" data-icon="help"></button></div>
 <div id="dock"><div class="panel"><div class="caption">РЕЖИМ ИГРЫ</div><div id="choices">
 <button class="choice on" data-icon="robot">Бой с ботами<i></i></button>
 <button class="choice" data-icon="globe">По сети<i></i></button>

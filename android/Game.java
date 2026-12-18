@@ -58,7 +58,7 @@ public class Game extends Activity {
         web.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest req){
                 String u=req.getUrl().toString();
-                if(u.equals("https://t.me/v1xe1") || u.equals("https://github.com/larpewryipewr/perobah")){
+                if(u.equals("https://easycode-lab.ru/projects/easycode44712237") || u.equals("https://t.me/v1xe1") || u.equals("https://github.com/larpewryipewr/perobah")){
                     try{startActivity(new Intent(Intent.ACTION_VIEW,req.getUrl()));}catch(android.content.ActivityNotFoundException ignored){}
                 }
                 return true; }

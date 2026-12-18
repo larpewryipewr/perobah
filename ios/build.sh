@@ -12,4 +12,4 @@ else
  python3 ios/cross.py "$dest"
 fi
 cd build/ios
-zip -qr Perobah-1.2-iOS-unsigned.ipa Payload
+zip -qr Perobah-1.3-iOS-unsigned.ipa Payload

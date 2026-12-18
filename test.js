@@ -1,6 +1,6 @@
 import { tick, start, addPlayer, bots, construct } from './game.js'
 import assert from 'node:assert/strict'
-const profile = { name: 'Игрок', hat: 1, owned: Array.from({ length: 23 }, (_, i) => 301 + i) }
+const profile = { name: 'Игрок', hat: 1, owned: Array.from({ length: 35 }, (_, i) => 301 + i) }
 let s = start('me', profile, true),
   p = s.players[0]
 function advance(t, c = {}) {
@@ -48,7 +48,7 @@ for (let j = 0; j < 4; j++) {
   )
 }
 import { giftSpots, block, layout, trace } from './game.js'
-for (let map = 0; map < 10; map++) {
+for (let map = 0; map < 15; map++) {
   let m = start('me', profile, false, map)
   for (let q of m.players) assert(!block(q.x, 0, q.z, m.boxes, 0.394))
 }
@@ -63,14 +63,14 @@ function reset(d = 5) {
 function shoot(g, t = 0.02, pitch = 0.23) {
   advance(t, { gun: g, fire: true, a: 0, pitch })
 }
-for (let i = 0; i < 28; i++) {
+for (let i = 0; i < 52; i++) {
   reset()
   construct(s, p, i, 1)
   assert.equal(s.boxes[0].item, i)
   construct(s, p, i, 1)
   assert.equal(s.boxes.length, 0)
 }
-for (let i = 0; i < 24; i++) {
+for (let i = 0; i < 36; i++) {
   reset()
   shoot(i, 2.4)
   for (let q of [...s.players, ...s.shots]) for (let n of ['x', 'y', 'z']) assert(Number.isFinite(q[n]))
@@ -110,7 +110,7 @@ shoot(12)
 assert(q.chill > 2.9)
 reset()
 shoot(13, 0.46)
-assert(s.shots.some((x) => x.k === 33))
+assert(s.shots.some((x) => x.k === 83))
 reset()
 shoot(14)
 assert(p.hook)
@@ -160,7 +160,7 @@ for (let [x, z] of giftSpots) {
   advance(0.02)
 }
 assert.equal(p.gifts, 31)
-console.log('PASS arenas, 28 props, 24 gear items, teams, gifts')
+console.log('PASS arenas, 52 props, 36 gear items, teams, gifts')
 for (const [map, edge] of [
   [4, 512],
   [5, 1024],
@@ -209,12 +209,12 @@ console.log('PASS city sizes and travel, duel, RP, TV power, locked gear, 15 pla
 import { capacity, language, arenas, names, stuff, modes } from './data.js'
 import cards from './cards.json' with { type: 'json' }
 import { acceptChat } from './chat.js'
-assert.equal(cards.length, 10)
+assert.equal(cards.length, 15)
 for (const lng of ['ru', 'en', 'es', 'de']) {
   language(lng)
   assert.equal(arenas().length, cards.length)
-  assert.equal(names().length, 24)
-  assert.equal(stuff().length, 28)
+  assert.equal(names().length, 36)
+  assert.equal(stuff().length, 52)
   assert.equal(modes().length, 5)
 }
 for (const teams of [false, true]) {
@@ -274,4 +274,41 @@ assert(!acceptChat(times, 'a', 'x'.repeat(141), 750))
 assert(acceptChat(times, 'a', 'hi', 3500))
 assert(!acceptChat(times, 'a', 'data:audio/x;base64,YQ==', 4000))
 assert(acceptChat(times, 'a', 'data:audio/mp4;base64,YQ==', 4100)?.audio)
-console.log('PASS 1.2 gallery, translations, timer, interiors, reload, new gear, chat')
+console.log('PASS 1.3 gallery, translations, timer, interiors, reload, new gear, chat')
+import { hatsList, suits, boots, prices, size, palette } from './data.js'
+import { hiddenEggs } from './places.js'
+import thumbs from './icons.json' with { type: 'json' }
+for (const lng of ['ru', 'en', 'es', 'de']) {
+  language(lng)
+  assert.equal(hatsList().length, 27)
+  assert.equal(suits().length, 21)
+  assert.equal(boots().length, 13)
+}
+assert.equal(size.length, 52)
+assert.equal(thumbs.length, 88)
+assert.equal(palette.length, 36)
+assert.equal(prices.length, 36)
+for (let map = 10; map < 15; map++) {
+  s = start('me', { ...profile, suit: 20, shoe: 12, hat: 26 }, true, map)
+  assert(!block(hiddenEggs[map - 10][0], 0, hiddenEggs[map - 10][1], s.boxes, 0.41))
+  p = s.players[0]
+  assert.equal(p.shoe, 12)
+  assert.equal(p.hat, 26)
+  assert.equal(p.suit, 20)
+  for (let n = 1; n < 15; n++) addPlayer(s, String(n), 'Guest')
+  assert.equal(new Set(s.players.map((p) => p.x + ',' + p.z)).size, 15)
+  assert(s.players.every((q) => !block(q.x, 0, q.z, s.boxes, 0.4)))
+}
+for (let k = 24; k < 36; k++) {
+  reset(k === 33 ? 2 : 5)
+  shoot(k, 0.015, k === 33 ? 0.5 : 0.23)
+  assert.equal(p.gun, k)
+  assert(p.cd > 0 && (s.shots.length || s.fx.length))
+  if (k === 26 || k === 32) assert.equal(s.shots.length, 5)
+  if (k === 30) assert(q.vz > 0)
+  if (k === 28) assert(q.vz < 0)
+  if (k === 33) assert(p.vy > 0)
+  advance(1.33)
+  assert(Number.isFinite(q.hp) && q.hp < 100, 'missing effect ' + k)
+}
+console.log('PASS 1.3 shop, 15 spawns per new map, five secrets, 12 blasters')
